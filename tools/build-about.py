@@ -12,6 +12,7 @@ sys.path.insert(0, HERE)
 from mcui import (Panel, W, STATIC, GREEN, GREEN_D, MINT, GRAY, MUTED, DIM,
                   CYAN, GOLD, AMBER, PINK, WHITE, SHADOW)          # noqa: E402
 from pixel import sprite, text5x7                                  # noqa: E402
+from motion import CURVE                                            # noqa: E402
 
 ASSETS = os.path.join(os.path.dirname(HERE), "assets")
 
@@ -62,8 +63,8 @@ def build():
     positions = [(30, 82), (486, 82), (30, 216), (486, 216)]
 
     # connector spine
-    p.add(f'<path d="M252 82 V200 H672 V216" fill="none" stroke="{GREEN_D}" '
-          'stroke-opacity="0.35" stroke-dasharray="4 5"/>')
+    p.add(p.draw("M252 82 V200 H672 V216", 0.45, 1.5, GREEN_D, 1,
+                 330, dash=4))
 
     for i, (item, title, body, kicker, col) in enumerate(ADVANCEMENTS):
         x, y = positions[i]
@@ -100,7 +101,13 @@ def build():
             lines.append(cur)
         for j, ln in enumerate(lines[:3]):
             card.append(p.mono(x + 78, y + 66 + j * 17, ln, MINT, 11.5, 0.66))
-        p.add(p.anim_in("".join(card), 0.35 + i * 0.14, 0.5, "fade_up", 12))
+        p.add(p.rise("".join(card), 0.30 + i * 0.16, 1.0, 20, ))
+        # accent corner ticks draw themselves on
+        tx0, ty0 = x, y
+        p.add(p.draw(f"M{tx0} {ty0+14} V{ty0} H{tx0+14}", 0.55 + i * 0.16, 0.7,
+                     col, 1.2, 20))
+        p.add(p.draw(f"M{tx0+cw-14} {ty0+cw*0+ty0*0+ty0} H{tx0+cw} V{ty0+14}",
+                     0.62 + i * 0.16, 0.7, col, 1.2, 20))
 
     # ---- terminal block
     ty = 352
@@ -116,10 +123,7 @@ def build():
         p.add(p.anim_in(p.mono(x0, yy, txt, col, 11.5, op), 1.15 + idx * 0.06, 0.3))
         yy += 16
     # blinking prompt on the last line
-    p.add(f'<rect x="{x0}" y="{yy - 8}" width="7" height="11" fill="{GREEN}" '
-          'opacity="0.9">'
-          '<animate attributeName="opacity" values="0.9;0.9;0;0" dur="1.1s" '
-          'begin="2.4s" repeatCount="indefinite"/></rect>')
+    p.add(p.caret(x0, yy - 8, 7, 11, 2.4, 1.15))
 
     # ---- right: "sign in" style card with the essentials
     rx = 606
@@ -135,7 +139,45 @@ def build():
         + p.mono(rx + rw - 16, ty + 40, "10.85°N 76.27°E", MUTED, 10.5, 1.0,
                  anchor="end"), 1.0, 0.5))
 
+    # ---- player card, lower half: currently-on-repeat + player stats
+    # keeps the right column from going dead below the header row
+    sy = ty + 52
+    p.add(p.draw(f"M{rx + 16} {sy} H{rx + rw - 16}", 1.15, 0.9,
+                 stroke="#22302D", width=1, length=rw - 32))
+    p.add(p.rise(p.mono(rx + 16, sy + 18, "ON REPEAT", GRAY, 9, 0.9,
+                        extra=' letter-spacing="2"'), 1.25, 0.6, 6))
+    p.add(p.rise(p.mono(rx + 16, sy + 32, "Carnatic ragas · lo-fi edits", MINT,
+                        10.5, 0.9), 1.32, 0.6, 6))
+    # three eased EQ bars — the panel's only continuous motion down here
+    for i in range(3):
+        bh = [10, 16, 7][i]
+        bx = rx + rw - 58 + i * 14
+        base = sy + 32
+        bar = (f'<rect x="0" y="{-bh}" width="5" height="{bh}" fill="{GREEN}" '
+               f'fill-opacity="0.85"/>')
+        if not STATIC:
+            bar = (f'<rect x="0" y="{-bh}" width="5" height="{bh}" fill="{GREEN}" '
+                   f'fill-opacity="0.85"><animateTransform attributeName="transform" '
+                   f'type="scale" values="1 0.35;1 1;1 0.55;1 0.9;1 0.35" '
+                   f'keyTimes="0;0.22;0.46;0.7;1" calcMode="spline" '
+                   f'keySplines="{CURVE["soft"]};{CURVE["soft"]};{CURVE["soft"]};{CURVE["soft"]}" '
+                   f'dur="{2.4 + i * 0.27:.2f}s" begin="{1.4 + i * 0.15:.2f}s" '
+                   'repeatCount="indefinite"/></rect>')
+        p.add(f'<g transform="translate({bx} {base})">{bar}</g>')
+
+    stats = [("REPOS", "12"), ("STARS", "9"), ("YEARS", "4")]
+    for i, (k, v) in enumerate(stats):
+        cw = (rw - 32) / 3
+        cx = rx + 16 + i * cw
+        # single compact row: label left, value right, inside the card edge
+        p.add(p.rise(p.mono(cx, sy + 62, k, MUTED, 8.5, 0.85,
+                            extra=' letter-spacing="1.4"'), 1.45 + i * 0.07, 0.6, 5))
+        p.add(p.rise(p.mono(cx + cw - 22, sy + 62, v, GREEN, 13, 1.0,
+                            weight="700"), 1.5 + i * 0.07, 0.65, 5))
+
     p.add(f'<line x1="0" y1="{H-1}" x2="{W}" y2="{H-1}" stroke="#16211F"/>')
+    p.add(p.sweep(0, 0, W, H, begin=2.8, dur=2.6, every=13.0, angle=-12,
+                  opacity=0.06))
     p.scanlines(0.04)
     p.save(os.path.join(ASSETS, "about.svg"))
 
