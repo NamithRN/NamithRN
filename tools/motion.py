@@ -339,6 +339,40 @@ class Motion:
                 f'dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>'
                 "</rect>")
 
+    def bob(self, inner, begin=0.0, dur=2.6, dist=3, curve="soft"):
+        """Character-idle bob, as if standing on a block and breathing."""
+        if STATIC:
+            return inner
+        return (f"<g>{inner}"
+                f'<animateTransform attributeName="transform" type="translate" '
+                f'values="0 0; 0 {-dist}; 0 0" keyTimes="0;0.5;1" '
+                f'calcMode="spline" keySplines="{CURVE[curve]};{CURVE[curve]}" '
+                f'dur="{dur:.2f}s" begin="{begin:.2f}s" '
+                'repeatCount="indefinite"/></g>')
+
+    def hop(self, inner, begin=0.0, dur=3.2, height=10, origin=(0, 0), squash=0.86):
+        """A jump: anticipation squash, eased arc up, land with a squash.
+        Reads as 'playing' rather than 'drifting in place'."""
+        if STATIC:
+            return inner
+        ox, oy = origin
+        return (f'<g transform="translate({ox:.1f} {oy:.1f})"><g>{inner}'
+                f'<animateTransform attributeName="transform" type="translate" '
+                f'values="0 0; 0 0; 0 {-height}; 0 0; 0 0" '
+                f'keyTimes="0;0.18;0.46;0.74;1" calcMode="spline" '
+                f'keySplines="{CURVE["soft"]};{CURVE["expo"]};'
+                f'{CURVE["expo2"]};{CURVE["soft"]}" '
+                f'dur="{dur:.2f}s" begin="{begin:.2f}s" '
+                'repeatCount="indefinite"/>'
+                f'<animateTransform attributeName="transform" type="scale" '
+                f'values="1 1;1 {squash};1 1.06;1 1;1 1" '
+                f'keyTimes="0;0.18;0.30;0.78;1" calcMode="spline" '
+                f'keySplines="{CURVE["soft"]};{CURVE["back"]};'
+                f'{CURVE["soft"]};{CURVE["soft"]}" '
+                f'additive="sum" dur="{dur:.2f}s" begin="{begin:.2f}s" '
+                'repeatCount="indefinite"/>'
+                f'<g transform="translate({-ox:.1f} {-oy:.1f})"/></g></g>')
+
     def bar_fill(self, x, y, w, h, frac, begin=0.0, dur=1.0, fill="#3DE8A0",
                  gloss=True, curve="expo"):
         """A bar that fills with an expo tail and a light gloss on top."""

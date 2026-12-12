@@ -14,9 +14,12 @@ import importlib
 
 MODULES = [
     ("build-mc", "build_header + build_dungeon"),
+    ("build-skills", "skills"),
     ("build-inventory", "inventory"),
     ("build-quests", "quest cards"),
     ("build-about", "advancements"),
+    ("build-contrib", "adventure log"),
+    ("build-nowplaying", "now playing"),
     ("build-connect", "connect buttons + footer"),
 ]
 

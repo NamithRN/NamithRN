@@ -6,10 +6,15 @@ profile can be re-themed or re-worded in one pass.
 | file | what it draws |
 |:--|:--|
 | `pixel.py` | 24 hand-drawn 16×16 Minecraft sprites + a 5×7 bitmap font |
+| `logos.py` | 26 authentic brand marks (simple-icons, CC0) as 24×24 path data |
+| `contributions.json` | real GitHub contribution calendar, fetched via GraphQL |
 | `motion.py` | the motion system — eased SMIL primitives (`Motion` mixin) |
 | `mcui.py` | the panel toolkit: MC GUI chrome, section badges, `Panel` |
 | `build-mc.py` | `header.svg` (title screen) + `dungeon.svg` (select world) |
+| `build-skills.py` | `skills.svg` — 27-slot grid of real language/tool logos |
 | `build-inventory.py` | `inventory.svg` — 27-slot chest grid + hotbar + player card |
+| `build-contrib.py` | `contrib.svg` — contribution history as blocky terrain |
+| `build-nowplaying.py` | `nowplaying.svg` — jukebox panel for the favourite track |
 | `build-quests.py` | `quest-1..8.svg` — one card per project |
 | `build-about.py` | `about.svg` — advancement cards + terminal |
 | `build-connect.py` | `connect-1..4.svg` + `footer.svg` |
@@ -20,6 +25,7 @@ profile can be re-themed or re-worded in one pass.
 python3 tools/build-all.py            # animated SVGs, what the README ships
 STATIC=1 python3 tools/build-all.py   # end-state stills, for layout proofs
 python3 tools/validate.py             # must pass before committing
+node .dev/proof.js                    # full-page composite, driven by README
 ```
 
 Each builder parses its own output with `xml.etree` before returning, so a
@@ -61,6 +67,8 @@ one source of truth.
 | `halo(cx, cy, r, color, ...)` | soft bloom that swells — torchlight, moon glow |
 | `twinkle(x, y, ...)` | irregular 4-beat blink; uniform pulses read as mechanical |
 | `sweep(x, y, w, h, begin, ...)` | raking light across a surface, clipped to it |
+| `bob(inner, ...)` | character idle bob — "standing on a block, breathing" |
+| `hop(inner, ..., height, origin)` | anticipation squash → eased arc → landing squash |
 | `mote(x, y, ...)` | dust mote that lifts and fades |
 | `bar_fill(x, y, w, h, frac, ...)` | XP/progress fill with gloss |
 | `caret(x, y, w, h, ...)` | block caret with a soft decay instead of a hard cut |
@@ -77,6 +85,33 @@ it never looks frozen after the intro.
 * **A zero-width clip does not hide content in every renderer.** `type_on()`
   therefore gates its clip group with `visibility="hidden"` + a `<set>`, so
   nothing paints before its reveal time.
+
+## logos.py
+
+Brand marks are **not** hand-drawn. `logos.py` holds the official simple-icons
+outlines (CC0-1.0) for all 26 skills, so a React slot is React's real glyph and a
+Python slot is Python's. Draw one with:
+
+```python
+from logos import LOGOS
+m = LOGOS["react"]          # {"title", "hex", "path"} on a 24×24 viewBox
+# scale it: <g transform="translate(x y) scale(size/24)"><path d=... /></g>
+```
+
+## contributions.json
+
+The contribution panel is real data, not a decorative mock. Refresh it with:
+
+```bash
+gh api graphql -f query='
+query { user(login:"NamithRN") { contributionsCollection {
+  contributionCalendar { totalContributions
+    weeks { contributionDays { date contributionCount } } } } } }' \
+  > tools/contributions.json
+```
+
+`build-contrib.py` scopes the terrain to the account's own lifetime
+(`ACCOUNT_START`) rather than drawing a full year of unavoidable zeros.
 
 ## validate.py
 
