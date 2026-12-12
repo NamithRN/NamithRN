@@ -532,7 +532,7 @@ SPRITES = {
 }
 
 # ---------------------------------------------------------------- sprite
-def sprite(name, x, y, size=32, scale=None):
+def sprite(name, x, y, size=32, scale=None, *, palette=MC):
     """Emit <rect> runs for a 16x16 sprite scaled to `size` px."""
     rows = SPRITES[name]
     px = size / 16.0
@@ -541,7 +541,7 @@ def sprite(name, x, y, size=32, scale=None):
         cx = 0
         while cx < len(row):
             ch = row[cx]
-            if MC.get(ch) is None:
+            if palette.get(ch) is None:
                 cx += 1
                 continue
             run = 0
@@ -549,7 +549,7 @@ def sprite(name, x, y, size=32, scale=None):
                 run += 1
             out.append(
                 f'<rect x="{x + cx * px:.2f}" y="{y + ry * px:.2f}" '
-                f'width="{run * px:.2f}" height="{px:.2f}" fill="{MC[ch]}"/>'
+                f'width="{run * px:.2f}" height="{px:.2f}" fill="{palette[ch]}"/>'
             )
             cx += run
     return "".join(out)

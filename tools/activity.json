@@ -1,0 +1,100 @@
+{
+  "since": "2026-07-28",
+  "through": "2026-12-12",
+  "contributions": {
+    "2026-07-28": 1,
+    "2026-07-31": 4,
+    "2026-08-11": 8,
+    "2026-11-22": 3,
+    "2026-11-28": 2,
+    "2026-12-01": 1,
+    "2026-12-02": 4,
+    "2026-12-03": 1,
+    "2026-12-12": 10
+  },
+  "followers": 2,
+  "pulls": 1,
+  "issues": 0,
+  "guilds": 8,
+  "colors": {
+    "TypeScript": "#3178c6",
+    "Python": "#3572A5",
+    "PowerShell": "#012456",
+    "CSS": "#663399",
+    "HTML": "#e34c26",
+    "Batchfile": "#C1F12E"
+  },
+  "repos": {
+    "AttendX": {
+      "stars": 1,
+      "forks": 0,
+      "pushed": "2026-12-03",
+      "languages": [
+        "TypeScript",
+        "Python",
+        "PowerShell",
+        "CSS",
+        "HTML",
+        "Batchfile"
+      ]
+    },
+    "Folio": {
+      "stars": 1,
+      "forks": 0,
+      "pushed": "2026-12-02",
+      "languages": [
+        "TypeScript",
+        "CSS",
+        "HTML"
+      ]
+    },
+    "NEXA-ASSISTANT": {
+      "stars": 2,
+      "forks": 0,
+      "pushed": "2026-08-11",
+      "languages": [
+        "Python"
+      ]
+    },
+    "NamithRN": {
+      "stars": 2,
+      "forks": 0,
+      "pushed": "2026-12-12",
+      "languages": [
+        "Python"
+      ]
+    },
+    "OpenVyapari": {
+      "stars": 2,
+      "forks": 0,
+      "pushed": "2026-11-22",
+      "languages": []
+    },
+    "PaperFlow": {
+      "stars": 1,
+      "forks": 0,
+      "pushed": "2026-12-02",
+      "languages": [
+        "TypeScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    "Python-VOICE-Assistant": {
+      "stars": 2,
+      "forks": 0,
+      "pushed": "2026-07-31",
+      "languages": [
+        "Python"
+      ]
+    },
+    "Python-based-Raga-Detector": {
+      "stars": 2,
+      "forks": 0,
+      "pushed": "2026-08-11",
+      "languages": [
+        "Python"
+      ]
+    }
+  }
+}

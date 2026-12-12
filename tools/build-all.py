@@ -1,53 +1,76 @@
 #!/usr/bin/env python3
-"""tools/build-all.py — regenerate every SVG in assets/.
+"""Build the README and its local SVGs. Pass --refresh to update the GitHub snapshot."""
+import argparse
+import json
+from pathlib import Path
+import xml.etree.ElementTree as ET
 
-  python3 tools/build-all.py             animated (what the README ships)
-  STATIC=1 python3 tools/build-all.py    end-state stills, for layout proofs
-"""
-import os
-import sys
+from activity import SNAPSHOT, USER, fetch
+from creeper import footer
+from dungeon import dungeon
+from panels import character, header, inventory, party, quests, skills
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-
-import importlib
-
-MODULES = [
-    ("build-mc", "build_header + build_dungeon"),
-    ("build-skills", "skills"),
-    ("build-inventory", "inventory"),
-    ("build-quests", "quest cards"),
-    ("build-about", "advancements"),
-    ("build-contrib", "adventure log"),
-    ("build-nowplaying", "now playing"),
-    ("build-connect", "connect buttons + footer"),
-]
+ROOT = Path(__file__).resolve().parents[1]
 
 
-def load(name):
-    """Import a dashed module filename (tools/build-mc.py) by path."""
-    import importlib.util
-    path = os.path.join(HERE, name + ".py")
-    spec = importlib.util.spec_from_file_location(name.replace("-", "_"), path)
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = mod
-    spec.loader.exec_module(mod)
-    return mod
+def build(data):
+    files = {}
+
+    def image(panel):
+        svg = panel.render()
+        ET.fromstring(svg)
+        files[ROOT / 'assets' / f'{panel.name}.svg'] = svg
+        return panel.image(svg)
+
+    # Whitespace between anchors would wrap a 50% pair or a 25% group onto
+    # another line. GitHub strips CSS from README HTML, so tile with widths.
+    cards = [image(p) for p in quests(data)]
+    if len(cards) % 2:
+        raise ValueError('Quests must be paired to keep the terminal rails aligned.')
+    files[ROOT / 'README.md'] = '\n'.join([
+        '<p align="center">',
+        '  ' + image(header()),
+        '  ' + image(dungeon(data)),
+        '  ' + image(inventory(data)),
+        '<!-- QUESTS:START -->',
+        *(a + b for a, b in zip(cards[::2], cards[1::2])),
+        '<!-- QUESTS:END -->',
+        '  ' + image(character()),
+        '  ' + image(skills()),
+        '<!-- CONNECT:START -->',
+        ''.join(image(p) for p in party()),
+        '<!-- CONNECT:END -->',
+        '  ' + image(footer()),
+        '</p>', '',
+        '<div align="center">',
+        f'  <img src="https://komarev.com/ghpvc/?username={USER}&amp;label=Profile%20Views'
+        f'&amp;color=00FF00&amp;style=flat-square" alt="{USER} profile views">',
+        '</div>', '',
+    ])
+    return files
 
 
-if __name__ == "__main__":
-    for mod, label in MODULES:
-        m = load(mod)
-        if mod == "build-mc":
-            m.build_header()
-            m.build_dungeon()
-        elif mod == "build-quests":
-            for i, pr in enumerate(m.PROJECTS):
-                m.build_one(i, pr)
-        elif mod == "build-connect":
-            for args in m.CHANNELS:
-                m.build_button(*args)
-            m.build_footer()
-        else:
-            m.build()
-    print("all panels rebuilt")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--refresh', action='store_true', help='query the public profile with gh')
+    mode.add_argument('--check', action='store_true', help='check for stale outputs without writing')
+    args = parser.parse_args()
+    data = fetch() if args.refresh else json.loads(SNAPSHOT.read_text(encoding='utf-8'))
+    files = build(data)
+    if args.refresh:
+        files[SNAPSHOT] = json.dumps(data, indent=2) + '\n'
+    if args.check:
+        stale = [p.name for p, content in files.items() if not p.is_file() or p.read_bytes() != content.encode()]
+        if stale:
+            raise SystemExit('Rebuild: ' + ', '.join(stale))
+        print('README and SVGs match the generators.')
+        return
+    (ROOT / 'assets').mkdir(exist_ok=True)
+    for path, content in files.items():
+        path.write_bytes(content.encode())
+    print(f'Built README and SVGs using public activity through {data["through"]}.')
+
+
+if __name__ == '__main__':
+    main()
