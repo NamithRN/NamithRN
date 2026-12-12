@@ -13,41 +13,41 @@ sys.path.insert(0, HERE)
 from mcui import (Panel, W, STATIC, GREEN, GREEN_D, MINT, GRAY, MUTED, DIM,
                   CYAN, GOLD, AMBER, PINK, WHITE, SHADOW)          # noqa: E402
 from pixel import sprite, text5x7                                  # noqa: E402
+from motion import CURVE                                            # noqa: E402
 
 ASSETS = os.path.join(os.path.dirname(HERE), "assets")
 
 PROJECTS = [
     dict(n="PaperFlow", host="VERCEL", item="book", cat="PDF STUDIO", prog=0.86, stars=1,
-         desc="55+ PDF templates that run entirely in your browser."
-               "no uploads, no watermarks — it all runs in the browser.",
+         desc="55+ PDF templates for resumes, invoices and posters — all in "
+               "the browser. No uploads, no watermarks.",
          tags=["React", "TypeScript", "Vercel"], accent=GOLD),
     dict(n="RagaDetector", host="NETLIFY", item="noteblock", cat="MUSIC AI", prog=0.74, stars=2,
-         desc="Names the Carnatic raga from a live microphone."
-               "time. The project that made code and music the same thing.",
+         desc="Names the Carnatic raga from a live microphone. The build that "
+               "made code and music the same thing.",
          tags=["Python", "DSP", "Web Audio"], accent=PINK),
     dict(n="NEXA", host="GITHUB", item="command", cat="AI ASSISTANT", prog=0.92, stars=2,
-         desc="A chat UI on NVIDIA NIM that gets things done."
-               "than talk about them. My most-starred world.",
+         desc="A chat UI on NVIDIA NIM that gets things done, not just talks.",
          tags=["Python", "LLM", "NIM"], accent=GREEN),
     dict(n="OpenVyapari", host="VERCEL", item="emerald", cat="BUSINESS", prog=0.68, stars=2,
-         desc="A free business suite for anyone who sells anything."
-               "who sells anything. Inventory, invoices, the boring parts.",
+         desc="A free business suite for anyone who sells anything. Inventory, "
+               "invoices, and the boring parts handled.",
          tags=["React", "Node", "Vercel"], accent=GREEN),
     dict(n="Folio", host="VERCEL", item="painting", cat="PORTCRAFT", prog=0.81, stars=1,
-         desc="A portfolio generator with a live visual editor."
-               "and one-click export. Your identity, beautifully built.",
+         desc="A portfolio generator with a live visual editor and one-click "
+               "export. Your identity, beautifully built.",
          tags=["React", "TypeScript"], accent=CYAN),
     dict(n="AttendX", host="GITHUB", item="eye", cat="COMPUTER VISION", prog=0.77, stars=1,
-         desc="Face-recognition attendance that never leaves your machine."
-               "on your machine. Privacy first, always.",
+         desc="Face-recognition attendance that never leaves your machine. "
+               "Privacy first, always.",
          tags=["FastAPI", "OpenCV", "React"], accent=CYAN),
     dict(n="StackSpace", host="VERCEL", item="chest", cat="TOOLING", prog=0.55, stars=1,
-         desc="Every build in one chest, finally sorted."
-               "who start more things than they finish.",
+         desc="Every build in one chest, finally sorted. Built for people who "
+               "start more things than they finish.",
          tags=["React", "Vercel"], accent=AMBER),
     dict(n="KeyStudio", host="VERCEL", item="quill", cat="MUSIC TOOLS", prog=0.63, stars=1,
-         desc="MIDI recorder for catching a melody before it leaves."
-               "Open the tab, hit record, keep the melody.",
+         desc="MIDI recorder for catching a melody before it leaves. Open the "
+               "tab, hit record, keep it.",
          tags=["Web MIDI", "React"], accent=PINK),
 ]
 
@@ -87,30 +87,40 @@ def build_one(i, pr):
     fx, fy = x0 + 18, y0 + 40
     p.add(f'<rect x="{fx}" y="{fy}" width="52" height="52" fill="#070C0E" '
           f'stroke="{pr["accent"]}" stroke-opacity="0.5"/>')
-    p.add(p.anim_in(sprite(pr["item"], fx + 6, fy + 6, 40), 0.30, 0.4, "pop",
-                    origin=(fx + 26, fy + 26)))
+    p.add(p.pop(sprite(pr["item"], fx + 6, fy + 6, 40), 0.26, 0.66,
+                origin=(fx + 26, fy + 26), overshoot=1.14))
 
     # ---- name (pixel) + brief
     npx = 2 if len(pr["n"]) >= 9 else 3
     name_svg, name_w = text5x7(pr["n"].upper(), fx + 66, fy + 2 + 8 * npx, px=npx,
                                fill=WHITE, shadow=SHADOW)
-    p.add(p.anim_in(name_svg, 0.34, 0.42, "fade_up", 6))
+    p.add(p.rise(name_svg, 0.34, 0.8, 12))
 
-    words = pr["desc"].split()
+    # ---- description: greedy wrap on real monospace metrics.
+    # mono() pins textLength = len * size * 0.6 with lengthAdjust="spacingAndGlyphs",
+    # so the advance per glyph — SPACE INCLUDED — is exactly size * 0.6. Wrapping on
+    # character count alone silently re-flowed long copy (and dropped a line).
+    dsize = 11.5
+    adv = dsize * 0.6
+    # NOTE: use the card width (CW=480), not the global W=960
+    maxw = (CW - 24) - (fx + 66) - 10          # right margin minus the text origin
+    maxch = int(maxw // adv)
     lines, cur = [], ""
-    for wd in words:
-        if len(cur) + len(wd) + 1 > 30:
+    for wd in pr["desc"].split():
+        cand = (cur + " " + wd).strip()
+        if len(cand) * adv > maxw and cur:
             lines.append(cur)
             cur = wd
         else:
-            cur = (cur + " " + wd).strip()
+            cur = cand
     if cur:
         lines.append(cur)
+    assert len(lines) <= 3, f"{pr['n']}: description needs {len(lines)} lines, max 3"
     desc_y = fy + 34 + 8 * npx
-    shown = lines[:3]
+    shown = lines
     for j, ln in enumerate(shown):
-        p.add(p.anim_in(p.mono(fx + 66, desc_y + j * 15, ln, MINT, 11.5, 0.68),
-                        0.46 + j * 0.06, 0.35))
+        p.add(p.rise(p.mono(fx + 66, desc_y + j * 15, ln, MINT, dsize, 0.68),
+                     0.46 + j * 0.06, 0.6, 7))
 
     # ---- tags (placed under the measured description)
     tx = x0 + 18
@@ -132,20 +142,8 @@ def build_one(i, pr):
     bw = w - 92 - 88
     p.add(f'<rect x="{bx}" y="{py}" width="{bw}" height="10" fill="#0A1012" '
           'stroke="#243230"/>')
-    fw = bw * pr["prog"]
-    if STATIC:
-        p.add(f'<rect x="{bx+1}" y="{py+1}" width="{fw:.0f}" height="8" '
-              f'fill="{pr["accent"]}" fill-opacity="0.8"/>')
-    else:
-        cid = p.uid("qp")
-        p.defn(f'<clipPath id="{cid}"><rect x="{bx}" y="{py}" width="0" height="10">'
-               f'<animate attributeName="width" values="0;{fw:.0f}" dur="1.1s" '
-               'begin="0.75s" fill="freeze"/></rect></clipPath>')
-        p.add(f'<g clip-path="url(#{cid})">'
-              f'<rect x="{bx+1}" y="{py+1}" width="{bw-2}" height="8" '
-              f'fill="{pr["accent"]}" fill-opacity="0.8"/>'
-              f'<rect x="{bx+1}" y="{py+1}" width="{bw-2}" height="2" fill="#FFFFFF" '
-              'fill-opacity="0.3"/></g>')
+    p.add(p.bar_fill(bx, py, bw, 10, pr["prog"], begin=0.7, dur=1.35,
+                     fill=pr["accent"]))
     p.add(p.mono(x0 + w - 18, py + 9, f"{int(pr['prog']*100)}%", pr["accent"], 10,
                  0.95, anchor="end"))
 
@@ -165,9 +163,13 @@ def build_one(i, pr):
         0.85, 0.4, "pop", origin=(bwx + bww / 2, bwy + bwh / 2)))
     p.add(f'<rect x="{bwx}" y="{bwy}" width="{bww}" height="{bwh}" fill="none" '
           f'stroke="{GREEN}">'
-          '<animate attributeName="stroke-opacity" values="0.55;0.08;0.55" dur="2.8s" '
-          'begin="1.4s" repeatCount="indefinite"/></rect>')
+          '<animate attributeName="stroke-opacity" values="0.55;0.08;0.55" '
+          'keyTimes="0;0.5;1" calcMode="spline" '
+          'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" dur="3.2s" begin="1.4s" '
+          'repeatCount="indefinite"/></rect>')
 
+    p.add(p.sweep(0, 0, CW, CH, begin=2.0, dur=2.2, every=11.0, angle=-16,
+                  opacity=0.07))
     p.scanlines(0.035)
     p.save(os.path.join(ASSETS, f"quest-{i+1}.svg"))
 

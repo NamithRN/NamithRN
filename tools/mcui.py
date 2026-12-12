@@ -43,6 +43,8 @@ RED      = "#FF5B5B"
 WHITE    = "#FFFFFF"
 SHADOW   = "#3A423F"   # text shadow for pixel type
 
+from motion import Motion, STATIC as _MSTATIC       # noqa: E402
+
 MONO = ("ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, "
         "'Liberation Mono', monospace")
 
@@ -54,7 +56,7 @@ def esc(s):
              .replace('"', "&quot;"))
 
 
-class Panel:
+class Panel(Motion):
     """Builds one SVG panel, collecting <defs> and deduplicating ids."""
 
     def __init__(self, height, name, aria, bg=BG, width=W):
@@ -216,85 +218,41 @@ class Panel:
         out.append(f'<line x1="{rail_start:.0f}" y1="{y-4}" x2="{self.w-52}" y2="{y-4}" '
                    f'stroke="{accent}" stroke-opacity="0.3" stroke-dasharray="5 4"/>')
         out.append(f'<rect x="{self.w-46}" y="{y-8}" width="6" height="6" '
-                   f'transform="rotate(45 {self.w-43} {y-5})" fill="{accent}">'
-                   '<animate attributeName="opacity" values="1;0.35;1" dur="2.6s" '
-                   'repeatCount="indefinite"/></rect>')
+                   f'transform="rotate(45 {self.w-43} {y-5})" fill="{accent}" '
+                   'opacity="0">'
+                   '<set attributeName="opacity" to="1" begin="0.7s" fill="freeze"/>'
+                   '<animate attributeName="opacity" values="1;0.4;1" '
+                   'keyTimes="0;0.5;1" calcMode="spline" '
+                   'keySplines="0.37 0 0.63 1;0.37 0 0.63 1" dur="3.2s" '
+                   'begin="0.9s" repeatCount="indefinite"/></rect>')
         return "".join(out)
 
     # ---------------------------------------------------------- animation
-    def anim_in(self, inner, begin=0.0, dur=0.5, kind="fade_up", dist=14, origin=None):
-        """Wrap content in a reveal animation. Returns svg string."""
-        if STATIC:
-            return inner
-        if kind == "fade_up":
-            return (f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" '
-                    f'dur="{dur}s" begin="{begin:.2f}s" fill="freeze"/>'
-                    f'<animateTransform attributeName="transform" type="translate" '
-                    f'from="0 {dist}" to="0 0" dur="{dur}s" begin="{begin:.2f}s" '
-                    f'fill="freeze"/>{inner}</g>')
-        if kind == "fade":
-            return (f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" '
-                    f'dur="{dur}s" begin="{begin:.2f}s" fill="freeze"/>{inner}</g>')
-        if kind == "pop":
-            # Scale must happen about the element's own centre, not the SVG
-            # origin: translate -> scale -> untranslate.
-            if origin is None:
-                return (f'<g opacity="0"><animate attributeName="opacity" from="0" '
-                        f'to="1" dur="{dur:.2f}s" begin="{begin:.2f}s" fill="freeze"/>'
-                        + inner + "</g>")
-            ox, oy = origin
-            return (f'<g transform="translate({ox:.1f} {oy:.1f})">'
-                    f'<g opacity="0">'
-                    f'<animate attributeName="opacity" from="0" to="1" '
-                    f'dur="{dur * 0.55:.2f}s" begin="{begin:.2f}s" fill="freeze"/>'
-                    f'<animateTransform attributeName="transform" type="scale" '
-                    f'values="0.72;1.06;1" dur="{dur}s" begin="{begin:.2f}s" '
-                    f'fill="freeze"/>'
-                    f'<g transform="translate({-ox:.1f} {-oy:.1f})">{inner}</g>'
-                    "</g></g>")
-        if kind == "slide_left":
-            return (f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" '
-                    f'dur="{dur*.7:.2f}s" begin="{begin:.2f}s" fill="freeze"/>'
-                    f'<animateTransform attributeName="transform" type="translate" '
-                    f'from="{dist} 0" to="0 0" dur="{dur}s" begin="{begin:.2f}s" '
-                    f'fill="freeze"/>{inner}</g>')
-        if kind == "wipe":
-            cid = self.uid("wipe")
-            self.defn(f'<clipPath id="{cid}"><rect x="0" y="0" width="0" height="{self.h}">'
-                      f'<animate attributeName="width" values="0;{self.w}" '
-                      f'dur="{dur}s" begin="{begin:.2f}s" fill="freeze"/></rect></clipPath>')
-            return f'<g clip-path="url(#{cid})">{inner}</g>'
-        return inner
+    # All primitives live in tools/motion.py (eased with real bezier curves).
+    # These thin aliases keep the builders readable.
 
-    def type_on(self, x, y, text, width, begin, dur=None, fill=MINT, size=14,
-                steps=None, caret=True):
-        """Character-by-character reveal using a discrete clip width."""
-        if STATIC:
-            return (self.mono(x, y, text, fill, size) +
-                    f'<rect x="{x + width + 2:.1f}" y="{y - size + 2:.1f}" '
-                    f'width="{size * 0.48:.1f}" height="{size - 2:.1f}" '
-                    f'fill="{GREEN}" opacity="0.9"/>')
-        cid = self.uid("type")
-        n = max(6, len(text))
-        steps = steps or min(n, 30)
-        dur = dur if dur is not None else max(0.30, n * 0.026)
-        vals = ";".join(str(round(width * i / steps, 1)) for i in range(steps + 1))
-        self.defn(f'<clipPath id="{cid}"><rect x="{x-2:.1f}" y="{y-size-4:.1f}" '
-                  f'width="0" height="{size+12:.1f}">'
-                  f'<animate attributeName="width" values="{vals}" '
-                  f'calcMode="discrete" dur="{dur:.2f}s" begin="{begin:.2f}s" '
-                  'fill="freeze"/></rect></clipPath>')
-        body = (f'<g clip-path="url(#{cid})">'
-                + self.mono(x, y, text, fill, size) + "</g>")
-        if caret:
-            body += (f'<rect x="{x + width + 2:.1f}" y="{y - size + 2:.1f}" '
-                     f'width="{size * 0.48:.1f}" height="{size - 2:.1f}" '
-                     f'fill="{GREEN}" opacity="0">'
-                     f'<set attributeName="opacity" to="1" '
-                     f'begin="{begin + dur:.2f}s" fill="freeze"/>'
-                     '<animate attributeName="opacity" values="1;1;0;0" dur="1.05s" '
-                     f'begin="{begin + dur:.2f}s" repeatCount="indefinite"/></rect>')
-        return body
+    def anim_in(self, inner, begin=0.0, dur=0.5, kind="fade_up", dist=14,
+                origin=None):
+        if kind == "fade_up":
+            return self.rise(inner, begin, max(dur, 0.6), dist)
+        if kind == "fade":
+            if STATIC:
+                return inner
+            return (f'<g opacity="0">{inner}'
+                    + self._a("opacity", [0, 1], [0, 1], dur, begin, ["expo"])
+                    + "</g>")
+        if kind == "pop":
+            return self.pop(inner, begin, max(dur, 0.55), origin or (0, 0))
+        if kind == "slide_left":
+            if STATIC:
+                return inner
+            return (f'<g opacity="0">{inner}'
+                    + self._a("opacity", [0, 1], [0, 1], dur * 0.7, begin, ["expo"])
+                    + self._at("translate", [f"{dist} 0", "0 0"], [0, 1], dur,
+                               begin, ["expo"]) + "</g>")
+        if kind == "wipe":
+            return self.wipe(inner, begin, max(dur, 0.8))
+        return inner
 
     # ---------------------------------------------------------- output
     def render(self):

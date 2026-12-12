@@ -13,6 +13,7 @@ sys.path.insert(0, HERE)
 from mcui import (Panel, W, STATIC, GREEN, GREEN_D, MINT, GRAY, MUTED, DIM,
                   CYAN, GOLD, AMBER, PINK, WHITE, SHADOW)          # noqa: E402
 from pixel import sprite, text5x7                                  # noqa: E402
+from motion import CURVE, STATIC as MSTATIC                         # noqa: E402
 
 ASSETS = os.path.join(os.path.dirname(HERE), "assets")
 
@@ -54,8 +55,8 @@ def draw_slot(p, x, y, item, count, accent=None, delay=0.0, selected=False):
     p.add(f'<rect x="{x+2}" y="{y+SLOT-4}" width="{SLOT-4}" height="2" fill="#6E6E6E"/>')
     p.add(f'<rect x="{x+SLOT-4}" y="{y+2}" width="2" height="{SLOT-4}" fill="#6E6E6E"/>')
     if item:
-        p.add(p.anim_in(sprite(item, x + 6, y + 6, SLOT - 12), delay, 0.32, "pop",
-                        origin=(x + SLOT / 2, y + SLOT / 2)))
+        p.add(p.pop(sprite(item, x + 6, y + 6, SLOT - 12), delay, 0.58,
+                    origin=(x + SLOT / 2, y + SLOT / 2), overshoot=1.12))
     if count:
         t, _ = text5x7(count, 0, 0, px=1, fill=WHITE, shadow="#3F3F3F",
                        right=x + SLOT - 4, baseline=y + SLOT - 4)
@@ -65,7 +66,9 @@ def draw_slot(p, x, y, item, count, accent=None, delay=0.0, selected=False):
               'stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.92"/>')
         p.add(f'<rect x="{x-2}" y="{y-2}" width="{SLOT+4}" height="{SLOT+4}" '
               'fill="#FFFFFF" fill-opacity="0.06">'
-              '<animate attributeName="fill-opacity" values="0.10;0.01;0.10" dur="2.6s" '
+              f'<animate attributeName="fill-opacity" values="0.10;0.015;0.10" '
+              f'keyTimes="0;0.5;1" calcMode="spline" '
+              f'keySplines="{CURVE["soft"]};{CURVE["soft"]}" dur="2.6s" '
               'repeatCount="indefinite"/></rect>')
 
 
@@ -107,7 +110,9 @@ def build():
           'stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.92"/>')
     p.add(f'<rect x="{hx-2}" y="{hy-2}" width="{SLOT+4}" height="{SLOT+4}" '
           'fill="#FFFFFF" fill-opacity="0.07">'
-          '<animate attributeName="fill-opacity" values="0.11;0.02;0.11" dur="2.6s" '
+          f'<animate attributeName="fill-opacity" values="0.11;0.02;0.11" '
+          f'keyTimes="0;0.5;1" calcMode="spline" '
+          f'keySplines="{CURVE["soft"]};{CURVE["soft"]}" dur="2.6s" '
           'repeatCount="indefinite"/></rect>')
 
     # hotbar
@@ -115,7 +120,7 @@ def build():
     p.add(f'<rect x="{gx0-3}" y="{hy0-3}" width="{grid_w+6}" height="{SLOT+6}" rx="2" '
           'fill="#0C0C0C" fill-opacity="0.55"/>')
     for i, item in enumerate(HOTBAR):
-        draw_slot(p, gx0 + i * (SLOT + GAP), hy0, item, None, None, 1.25 + i * 0.05,
+        draw_slot(p, gx0 + i * (SLOT + GAP), hy0, item, None, None, 1.05 + i * 0.055,
                   selected=(i == 0))
 
     # mouse-over detail strip (MC tooltip language, no overlap)
@@ -140,18 +145,17 @@ def build():
     ax, ay = cx + 20, gy + TOP_PAD + 2
     p.add(f'<rect x="{ax-2}" y="{ay-2}" width="{av+4}" height="{av+4}" fill="#05080A" '
           'stroke="#3E4A47"/>')
-    p.add(p.anim_in(sprite("face", ax, ay, av), 0.85, 0.5, "pop",
-                    origin=(ax + av / 2, ay + av / 2)))
+    p.add(p.pop(sprite("face", ax, ay, av), 0.72, 0.7,
+                origin=(ax + av / 2, ay + av / 2), overshoot=1.06))
     p.add(f'<circle cx="{ax+av-1}" cy="{ay+av-1}" r="7" fill="#0D1315"/>')
-    p.add(f'<circle cx="{ax+av-1}" cy="{ay+av-1}" r="4" fill="{GREEN}">'
-          '<animate attributeName="opacity" values="1;0.3;1" dur="2.2s" '
-          'repeatCount="indefinite"/></circle>')
+    p.add(p.halo(ax + av - 1, ay + av - 1, 4, GREEN, 2.2, 3.0,
+                 lo=0.45, hi=1.0, grow=1.0))
 
     nx = ax + av + 18
     name, nw = text5x7("NAMITH", nx, ay + 4, px=3, fill=WHITE, shadow=SHADOW)
-    p.add(p.anim_in(name, 1.0, 0.4, "fade_up", 8))
+    p.add(p.rise(name, 0.92, 0.75, 14))
     name2, _ = text5x7("RN", nx, ay + 26, px=3, fill=GREEN, shadow="#0C3B2C")
-    p.add(p.anim_in(name2, 1.12, 0.4, "fade_up", 8))
+    p.add(p.rise(name2, 1.04, 0.75, 14))
     p.add(p.anim_in(
         p.mono(nx + nw + 12, ay + 18, "developer", MINT, 11.5, 0.9) +
         p.mono(nx + nw + 12, ay + 34, "singer", MINT, 11.5, 0.9) +
@@ -159,7 +163,7 @@ def build():
         p.mono(cx + cw - 20, ay + 18, "lvl 16", GOLD, 10.5, 0.9, anchor="end") +
         p.mono(cx + cw - 20, ay + 34, "kerala, in", GRAY, 10.5, 0.9, anchor="end") +
         p.mono(cx + cw - 20, ay + 50, "utc +5:30", GRAY, 10.5, 0.9, anchor="end"),
-        1.2, 0.45))
+        1.15, 0.8, 12))
     p.add(p.mono(nx + nw + 12, ay + 66, "survival mode · open world",
                  MUTED, 10.5, 1.0, extra=' letter-spacing="0.6"'))
 
@@ -174,22 +178,8 @@ def build():
         bx, bw = cx + 106, cw - 164
         p.add(f'<rect x="{bx}" y="{yy}" width="{bw}" height="9" fill="#0A1012" '
               'stroke="#243230"/>')
-        fw = bw * val
-        if STATIC:
-            p.add(f'<rect x="{bx+1}" y="{yy+1}" width="{fw:.0f}" height="7" fill="{col}" '
-                  'fill-opacity="0.85"/>')
-            p.add(f'<rect x="{bx+1}" y="{yy+1}" width="{fw:.0f}" height="2" fill="#FFFFFF" '
-                  'fill-opacity="0.28"/>')
-        else:
-            fid = p.uid("bar")
-            p.defn(f'<clipPath id="{fid}"><rect x="{bx}" y="{yy}" width="0" height="9">'
-                   f'<animate attributeName="width" values="0;{fw:.0f}" dur="0.9s" '
-                   f'begin="{1.35 + i * 0.12:.2f}s" fill="freeze"/></rect></clipPath>')
-            p.add(f'<g clip-path="url(#{fid})">'
-                  f'<rect x="{bx+1}" y="{yy+1}" width="{bw-2}" height="7" fill="{col}" '
-                  'fill-opacity="0.85"/>'
-                  f'<rect x="{bx+1}" y="{yy+1}" width="{bw-2}" height="2" fill="#FFFFFF" '
-                  'fill-opacity="0.28"/></g>')
+        p.add(p.bar_fill(bx, yy, bw, 9, val, begin=1.15 + i * 0.13,
+                         dur=1.25, fill=col))
         p.add(p.mono(cx + cw - 20, yy + 9, str(int(val * 100)), col, 10, 0.9,
                      anchor="end"))
 
@@ -206,6 +196,8 @@ def build():
         p.add(p.mono(tipx + tw2 / 2, ey + 15, label, col, 9.5, 0.95, anchor="middle"))
         tipx += tw2 + 7
 
+    p.add(p.sweep(0, 0, W, H, begin=3.0, dur=2.4, every=12.0, angle=-14,
+                  opacity=0.07))
     p.add(f'<line x1="0" y1="{H-1}" x2="{W}" y2="{H-1}" stroke="#16211F"/>')
     p.scanlines(0.04)
     p.save(os.path.join(ASSETS, "inventory.svg"))
