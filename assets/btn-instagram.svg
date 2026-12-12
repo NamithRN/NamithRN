@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="116" height="32" viewBox="0 0 116.0 32" role="img" aria-label="instagram">
-<defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#101A1B"/><stop offset="1" stop-color="#0A0F10"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="115.0" height="31" rx="16" fill="url(#p)" stroke="#223133"/>
-<rect x="5.5" y="8" width="2" height="16" rx="1" fill="#6FE3F2" fill-opacity="0.9"/>
-<text x="14.0" y="20.4" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.0" fill="#6FE3F2">◎</text>
-<text x="29.8" y="20.4" font-family="ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.0" fill="#D3F8EA" letter-spacing="0.2">instagram</text>
-</svg>

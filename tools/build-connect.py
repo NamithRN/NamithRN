@@ -1,163 +1,143 @@
 #!/usr/bin/env python3
-"""
-tools/build-connect.py — assets/connect.svg
+"""tools/build-connect2.py — assets/connect-1..4.svg + assets/footer.svg
 
-A Minecraft multiplayer "server list" entry rendered as a terminal card: the
-server slot holds the identity, the MOTD holds the tagline, and the ping bars
-are real contact channels. Underneath, a mono readout of every way to reach
-Namith, and a prompt waiting for input.
+Four Minecraft GUI buttons (one per channel) sized 240x96 so they tile 4-up
+in the README, plus the sign-off panel.
 """
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pixel import sprite, text5x7                     # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from mcui import (Panel, STATIC, GREEN, GREEN_D, MINT, GRAY, MUTED, DIM,
+                  CYAN, GOLD, AMBER, PINK, WHITE, SHADOW)          # noqa: E402
+from pixel import sprite, text5x7                                  # noqa: E402
 
-OUT = os.environ.get("OUT", "assets/connect.svg")
-STATIC = os.environ.get("STATIC") == "1"
+ASSETS = os.path.join(os.path.dirname(HERE), "assets")
 
-CARD     = "#0A0F10"
-CARD_HI  = "#0D1315"
-EDGE     = "#1C2A2C"
-GREEN    = "#3DE8A0"
-GDIM     = "#1E7A5A"
-MINT     = "#D3F8EA"
-GRAY     = "#6C8884"
-MUTED    = "#4A6360"
-CYAN     = "#6FE3F2"
-YELLOW   = "#FCEE4B"
-
-W = 880
-PAD = 26
-FS = 13.5
-ADV = 0.6 * FS
-MONO = ("ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, "
-        "'Liberation Mono', monospace")
-
-o = []
-
-
-def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def mono(x, y, text, fill=MINT, size=FS, op=1.0, weight=None, extra=""):
-    wt = f' font-weight="{weight}"' if weight else ""
-    opa = f' fill-opacity="{op}"' if op != 1.0 else ""
-    return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{MONO}" font-size="{size}" '
-            f'fill="{fill}"{opa}{wt}{extra} xml:space="preserve">{esc(text)}</text>')
-
-
-def reveal(delay, inner, dur=0.42):
-    return (f'<g opacity="{1 if STATIC else 0}">' + inner +
-            ("" if STATIC else
-             f'<animate attributeName="opacity" from="0" to="1" dur="{dur}s" '
-             f'begin="{delay:.2f}s" fill="freeze"/>') + "</g>")
-
-
-CONNECT = [
-    ("mail",      "namithrn1980@gmail.com"),
-    ("github",    "github.com/NamithRN"),
-    ("web",       "namithrn.vercel.app"),
-    ("instagram", "instagram.com/namith_rn"),
+# (file, key letter, label, handle, accent, sprite)
+CHANNELS = [
+    ("connect-1.svg", "E", "EMAIL", "namithrn1980", GOLD, "bottle"),
+    ("connect-2.svg", "G", "GITHUB", "NamithRN", MINT, "chest"),
+    ("connect-3.svg", "W", "WEBSITE", "namithrn.vercel.app", CYAN, "compass"),
+    ("connect-4.svg", "I", "INSTAGRAM", "namith_rn", PINK, "painting"),
 ]
 
-# ------------------------------------------------------------------ geometry
-SERVER_H = 74
-server_y = 26
-list_y = server_y + SERVER_H + 30
-row_h = 25.0
-H = list_y + len(CONNECT) * row_h + 54
+BW, BH = 240, 96
 
-o.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H:.0f}" '
-         f'viewBox="0 0 {W} {H:.0f}" role="img" '
-         'aria-label="Connect with Namith RN — Minecraft server list card with email, GitHub, website and Instagram">')
-o.append("<title>namith.dev — join the server</title>")
 
-o.append("<defs>")
-o.append('<linearGradient id="c2" x1="0" y1="0" x2="0" y2="1">'
-         f'<stop offset="0" stop-color="{CARD_HI}"/><stop offset="1" stop-color="{CARD}"/></linearGradient>')
-o.append('<linearGradient id="e2" x1="0" y1="0" x2="1" y2="1">'
-         '<stop offset="0" stop-color="#3DE8A0" stop-opacity="0.4"/>'
-         '<stop offset="0.4" stop-color="#1C2A2C" stop-opacity="0.6"/>'
-         '<stop offset="1" stop-color="#6FE3F2" stop-opacity="0.32"/></linearGradient>')
-o.append('<pattern id="s2" width="3" height="3" patternUnits="userSpaceOnUse">'
-         '<rect width="3" height="1" fill="#FFFFFF" fill-opacity="0.012"/></pattern>')
-o.append("</defs>")
+def build_button(fn, key, label, handle, accent, item):
+    p = Panel(BH, fn.replace(".svg", ""), f"{label}: {handle}",
+              width=BW)
+    p.bg_layer("stone", vignette=False)
 
-o.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1:.0f}" rx="14" fill="url(#c2)" stroke="url(#e2)"/>')
+    # Minecraft button: dark slate face, lighter top-left bevel, darker bottom
+    x, y, w, h = 10, 18, BW - 20, 60
+    p.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#0F1719" '
+          'stroke="#0A0F10"/>')
+    p.add(f'<rect x="{x+2}" y="{y+2}" width="{w-4}" height="{h-4}" fill="#182427"/>')
+    p.add(f'<rect x="{x+2}" y="{y+2}" width="{w-4}" height="2" fill="#4F6460" '
+          'fill-opacity="0.75"/>')
+    p.add(f'<rect x="{x+2}" y="{y+2}" width="2" height="{h-4}" fill="#4F6460" '
+          'fill-opacity="0.5"/>')
+    p.add(f'<rect x="{x+2}" y="{y+h-4}" width="{w-4}" height="2" fill="#050809"/>')
+    p.add(f'<rect x="{x+w-4}" y="{y+2}" width="2" height="{h-4}" fill="#050809"/>')
 
-# section label
-o.append(mono(PAD, 18, "multiplayer", GREEN, 10, 0.8, extra=' letter-spacing="2.4"'))
-o.append(mono(PAD + 138, 18, "— add this server", MUTED, 10, extra=' letter-spacing="1.2"'))
+    # accent glow + pulsing outline on load
+    p.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{accent}" '
+          'fill-opacity="0.05">'
+          '<animate attributeName="fill-opacity" values="0.05;0.12;0.05" dur="3.2s" '
+          'repeatCount="indefinite"/></rect>')
+    p.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{accent}">'
+          '<animate attributeName="stroke-opacity" values="0.75;0.2;0.75" dur="3.2s" '
+          'repeatCount="indefinite"/></rect>')
 
-# ------------------------------------------------------------------ server slot
-sx, sy = PAD, server_y
-sw = W - PAD * 2
-o.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{SERVER_H}" rx="2" fill="#0B0F10" '
-         'fill-opacity="0.75" stroke="#3A3A3A"/>')
-# selected highlight
-o.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{SERVER_H}" rx="2" fill="none" '
-         'stroke="#FFFFFF" stroke-opacity="0.5">'
-         '<animate attributeName="stroke-opacity" values="0.5;0.26;0.5" dur="3.2s" repeatCount="indefinite"/></rect>')
+    # key cap (MC inventory-style square key)
+    kx, ky, ks = x + 12, y + 12, 34
+    p.add(f'<rect x="{kx}" y="{ky}" width="{ks}" height="{ks}" fill="#0A1012" '
+          f'stroke="{accent}" stroke-opacity="0.55"/>')
+    p.add(f'<rect x="{kx+1}" y="{ky+1}" width="{ks-2}" height="2" fill="{accent}" '
+          'fill-opacity="0.35"/>')
+    glyph, gw = text5x7(key, kx + (ks - 5 * 3) / 2, ky + 8, px=3,
+                        fill=accent, shadow="#0A1A16")
+    p.add(glyph)
+    p.add(f'<rect x="{kx}" y="{ky+ks-4}" width="{ks}" height="4" fill="{accent}" '
+          'fill-opacity="0.28"/>')
 
-# server icon (grass block, beveled like MC's 64px icon)
-icon = 46
-ix, iy = sx + 13, sy + (SERVER_H - icon) / 2
-o.append(f'<rect x="{ix-2}" y="{iy-2}" width="{icon+4}" height="{icon+4}" fill="#0F0F0F" stroke="#000"/>')
-o.append(sprite("grass", ix, iy, icon))
+    # label (pixel, y = glyph top) + handle beneath
+    p.add(p.anim_in(px_text(label, x + 58, y + 12, 2, fill=WHITE),
+                    0.18, 0.4, "fade_up", 5))
+    p.add(p.anim_in(p.mono(x + 58, y + 42, handle, MUTED, 9.5, 1.0),
+                    0.28, 0.4))
 
-# name + MOTD (pixel font for the name = Minecraft server list feel)
-name_svg, _ = text5x7("NAMITH.DEV", sx + 78, sy + 12, px=2, fill="#FFFFFF", shadow="#3A3A3A")
-o.append(reveal(0.12, name_svg))
-o.append(reveal(0.20,
-    mono(sx + 78, sy + 43, "kerala, india  ·  always learning", MINT, 12, 0.62) +
-    mono(sx + 78, sy + 59, "always creating  ·  open source", MINT, 12, 0.4)))
+    # open affordance, bottom-right
+    p.add(p.anim_in(p.mono(x + w - 12, y + h - 12, "OPEN →", accent, 9, 0.95,
+                           anchor="end", extra=' letter-spacing="1.4"'),
+                    0.34, 0.35))
+    p.add(f'<rect x="{x + 12}" y="{y + h - 16}" width="22" height="3" fill="{accent}" '
+          'fill-opacity="0.3"/>')
 
-# ping bars (right)
-bars_x = sx + sw - 96
-bar_w = 4
-for i, hpx in enumerate([5, 8, 11, 14, 17]):
-    bx = bars_x + i * (bar_w + 2)
-    by = sy + SERVER_H / 2 + 8 - hpx
-    pulse = ('<animate attributeName="fill-opacity" values="0.9;0.45;0.9" dur="2.6s" '
-             f'begin="{i * 0.12:.2f}s" repeatCount="indefinite"/>')
-    o.append(f'<rect x="{bx}" y="{by:.1f}" width="{bar_w}" height="{hpx}" fill="{GREEN}" '
-             f'fill-opacity="0.9">{pulse}</rect>')
-o.append(mono(sx + sw - 20, sy + SERVER_H / 2 + 6, "online", GREEN, 10.5,
-              extra=' text-anchor="end" letter-spacing="0.8"'))
-o.append(mono(sx + sw - 20, sy + SERVER_H / 2 + 20, "1 / 1", MUTED, 10.5,
-              extra=' text-anchor="end" letter-spacing="0.8"'))
+    p.scanlines(0.03)
+    p.save(os.path.join(ASSETS, fn))
 
-# ------------------------------------------------------------------ contact readout
-o.append(reveal(0.30, mono(PAD, list_y - 12, "namith@dev ~ $ whois --contact", MINT, FS)))
 
-for i, (k, v) in enumerate(CONNECT):
-    y = list_y + i * row_h + 8
-    body = (mono(PAD, y, f"{i+1:02d}", GDIM, FS, 0.9) +
-            mono(PAD + 34, y, f"{k:<10}", GREEN, FS, 0.85) +
-            mono(PAD + 34 + 11 * ADV, y, v, MINT, FS, 0.92))
-    o.append(reveal(0.42 + i * 0.09, body))
+def px_text(text, x, y, px, fill=WHITE):
+    return text5x7(text, x, y, px=px, fill=fill, shadow=SHADOW)[0]
 
-# prompt with caret
-py = list_y + len(CONNECT) * row_h + 20
-caret = (
-    mono(PAD, py, "namith@dev ~ $ ", MINT, FS) +
-    f'<rect x="{PAD + 15*ADV:.1f}" y="{py-FS+2:.1f}" width="{ADV:.1f}" height="{FS+2:.1f}" '
-    f'fill="{GREEN}" opacity="0.9">'
-    '<animate attributeName="opacity" values="0.9;0.9;0;0" dur="1.1s" '
-    'begin="1.6s" repeatCount="indefinite"/></rect>'
-)
-o.append(reveal(0.85, caret))
 
-o.append(f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1:.0f}" rx="14" fill="url(#s2)"/>')
-o.append("</svg>")
+# ------------------------------------------------------------------ footer
+def build_footer():
+    H = 136
+    p = Panel(H, "footer", "Sign-off: always learning, always creating.")
+    p.bg_layer("stone")
 
-path = OUT if os.path.isabs(OUT) else os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), OUT)
-os.makedirs(os.path.dirname(path), exist_ok=True)
-open(path, "w", encoding="utf-8").write("\n".join(o) + "\n")
+    # top hairline + centre ornament
+    p.add(f'<line x1="0" y1="0" x2="{960}" y2="0" stroke="#16211F"/>')
+    p.add(sprite("diamond", 472, 14, 16))
 
-import xml.etree.ElementTree as ET
-ET.parse(path)
-print(f"wrote {OUT}: {W}x{H:.0f}")
+    cx = 480
+    p.add(p.anim_in(
+        p.mono(cx, 54, "namith@dev ~ $ echo $PHILOSOPHY", MINT, 12, 0.85,
+               anchor="middle"), 0.15, 0.4))
+    # two pixel lines, centred
+    l1, w1 = text5x7("ALWAYS LEARNING.", 0, 0, px=2, fill=WHITE, shadow=SHADOW)
+    l2, w2 = text5x7("ALWAYS CREATING.", 0, 0, px=2, fill=GREEN, shadow="#0C3B2C")
+    p.add(p.anim_in(_shift(l1, (960 - w1) / 2, 72), 0.5, 0.45, "fade_up", 6))
+    p.add(p.anim_in(_shift(l2, (960 - w2) / 2, 92), 0.62, 0.45, "fade_up", 6))
+
+    # exit pill
+    pw = 116
+    px_ = 960 - 30 - pw
+    p.add(f'<rect x="{px_}" y="58" width="{pw}" height="22" rx="11" fill="{GREEN}" '
+          'fill-opacity="0.07" stroke="{GREEN}" stroke-opacity="0.35"/>')
+    p.add(f'<circle cx="{px_+14}" cy="69" r="3" fill="{GREEN}">'
+          '<animate attributeName="opacity" values="1;0.25;1" dur="2.2s" '
+          'repeatCount="indefinite"/></circle>')
+    p.add(p.mono(px_ + 24, 73, "exit code 0", GREEN, 10, 1.0,
+                 extra=' letter-spacing="1"'))
+
+    # left: session line
+    p.add(p.mono(30, 68, "PID 1337", GRAY, 10, 0.9, extra=' letter-spacing="1.4"'))
+    p.add(p.mono(30, 84, "SESSION ACTIVE", GREEN_D, 9.5, 1.0,
+                 extra=' letter-spacing="1.2"'))
+
+    # base rule
+    p.add(f'<line x1="30" y1="118" x2="930" y2="118" stroke="#16211F" '
+          'stroke-dasharray="1 5"/>')
+    p.add(p.mono(30, 130, "made in kerala, india", MUTED, 9.5, 1.0,
+                 extra=' letter-spacing="1.6"'))
+    p.add(p.mono(930, 130, "2026 · always shipping", MUTED, 9.5, 1.0, anchor="end",
+                 extra=' letter-spacing="1.6"'))
+
+    p.scanlines(0.035)
+    p.save(os.path.join(ASSETS, "footer.svg"))
+
+
+def _shift(svg, dx, dy):
+    return (f'<g transform="translate({dx:.1f} {dy:.1f})">' + svg + "</g>")
+
+
+if __name__ == "__main__":
+    for args in CHANNELS:
+        build_button(*args)
+    build_footer()
