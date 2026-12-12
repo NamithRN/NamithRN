@@ -1,112 +1,94 @@
-<h1 align="center">Hey <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Waving%20Hand.png" height="30px" width="30px"> I'm Namith RN</h1>
-<h3 align="center">Full Stack Devoloper</h3>
-
-<p align="center">
-  <a href="https://komarev.com/ghpvc/?username=NamithRN">
-    <img src="https://komarev.com/ghpvc/?username=NamithRN&label=Profile%20views&color=00FFFF&style=flat-square" alt="NamithRN's profile views" />
-  </a>
-</p>
-
-<img src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" alt="Banner" width="100%" />
-
-## 📌 About Me
-- # Hey, I'm Namith RN 👋
-- I'm a developer, singer, and instrumentalist from Kerala, India 🇮🇳
-- I'm passionate about building things that connect **code, music, and machines.** I love turning creative ideas into real-world projects through technology.
-- ### 💻 Tech Stack
-- **Languages:** Python, JavaScript, TypeScript, Java, Kotlin, C++
-- **Frontend:** HTML, CSS, React.js
-- **Mobile:** Flutter
-- **Backend:** Node.js
-- **Hardware:** Arduino, Electronics & Robotics
-- **Tools:** Git, GitHub, VS Code
-- ### 🚀 What I Do
-- Build modern web and mobile applications.
-- Explore AI, automation, and robotics.
-- Experiment with electronics and hardware projects.
-- Develop creative tools and useful applications.
-- Explore music technology and software.
-- ### 🎵 Beyond Coding
-- I'm also a singer and instrumentalist with an interest in Carnatic music, keyboards, and music production.
-- ### 🌐 Find Me
-- **GitHub:** https://github.com/NamithRN
-- **Portfolio:** https://namithrn.vercel.app
-- **Instagram:** https://instagram.com/erasmus_invictus
----
-**Always learning. Always building. Always creating.** 🚀
-
-
-## 📊 GitHub Stats & Trophies
-<p align="center">
-  <a href="https://github.com/NamithRN">
-    <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api?username=NamithRN&cache_seconds=7200&layout=compact&theme=synthwave&border_radius=10" alt="NamithRN's GitHub Stats" />
-  </a>
-  <img src="https://streak-stats.demolab.com/?user=NamithRN&theme=synthwave&hide_border=true&cache_seconds=86400" alt="NamithRN's GitHub Streak" width="49%" />
-</p>
-<p align="center">
-  <img src="https://trophy.ryglcloud.net/?username=NamithRN&theme=synthwave&no-frame=true&no-bg=true&margin-w=4&cache_seconds=86400" alt="Namith RN's GitHub Trophies" />
-</p>
-
-
-## 🛠️ Languages & Tools
-
-<h3 align="center">Programming Languages</h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" width="40" />&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" width="40" />&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="40" />&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="40" />
-
-</p>
-
-<h3 align="center">Frontend</h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" alt="React" width="40" />&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" width="40" />&nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" alt="CSS3" width="40" />
-
-</p>
-
-<h3 align="center">Backend</h3>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js" width="40" />
-
-</p>
-
-<h3 align="center">Tools</h3>
-<p align="center">
-  <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" width="40" />&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/visualstudio_code/visualstudio_code-icon.svg" alt="VS Code" width="40" />&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" alt="Figma" width="40" />&nbsp;&nbsp;
-  <img src="https://www.vectorlogo.zone/logos/vitejsdev/vitejsdev-icon.svg" alt="Vite" width="40" />
-
-</p>
-
-<p align="center">
-  <a href="https://github.com/NamithRN">
-    <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=NamithRN&langs_count=8&layout=compact&theme=synthwave&border_radius=10" alt="Top Languages" />
-  </a>
-</p>
-
-## 🔗 Connect with Me
-<p align="center">
-  <a href="mailto:namithrn1980@gmail.com">
-    <img src="https://raw.githubusercontent.com/gauravghongde/social-icons/master/SVG/Color/Gmail.svg" alt="Gmail" width="40" />
-  </a>&nbsp;&nbsp;
-  <a href="https://namithrn.vercel.app/">
-    <img src="https://raw.githubusercontent.com/gauravghongde/social-icons/master/SVG/Color/WWW.svg" alt="Website" width="40" />
-  </a>
-</p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tobiasmeyhoefer/tobiasmeyhoefer/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tobiasmeyhoefer/tobiasmeyhoefer/output/github-snake.svg" />
-  <img alt="github-snake" src="https://raw.githubusercontent.com/tobiasmeyhoefer/tobiasmeyhoefer/output/github-snake.svg" />
-</picture>
-
-<p align="center"><a href="https://www.buymeacoffee.com/NamithRN" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a></p>
-
 <div align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" alt="Bottom Line" width="100%" />
+
+<a href="https://namithrn.vercel.app/">
+  <img src="./assets/terminal.svg" alt="Namith RN — terminal session: developer, singer, instrumentalist. TypeScript, Python, React, Flutter, Arduino." width="880" />
+</a>
+
+<a href="https://namithrn.vercel.app/"><img src="./assets/btn-portfolio.svg" alt="portfolio" height="34" /></a>
+<a href="https://github.com/NamithRN"><img src="./assets/btn-github.svg" alt="github" height="34" /></a>
+<a href="https://instagram.com/namith_rn"><img src="./assets/btn-instagram.svg" alt="instagram" height="34" /></a>
+<a href="mailto:namithrn1980@gmail.com"><img src="./assets/btn-mail.svg" alt="mail" height="34" /></a>
+
 </div>
 
+<br />
+
+### `~/about`
+
+I build things where **code, music and machines** meet — a young developer, singer and
+instrumentalist from Kerala, India. Most of what I make starts as a small idea and ends
+up as an open-source tool someone else can actually use.
+
+<details>
+<summary><code>cat about.md --full</code></summary>
+
+<br />
+
+- **Now** — shipping open-source products: an AI assistant, a PDF studio, a portfolio
+  generator, and a raga detector that listens to Carnatic music in real time.
+- **Craft** — React and TypeScript on the surface, Python underneath, Flutter in my
+  pocket, and a soldering iron nearby for Arduino and robotics experiments.
+- **Music** — trained in Carnatic music; I play keyboards and produce. Some of my best
+  ideas arrive while I'm playing, not while I'm compiling.
+- **Belief** — age shouldn't limit innovation. Build in public, learn in public, keep
+  the diffs small.
+
+</details>
+
+### `~/projects`
+
+| | project | what it is | stack |
+|:--|:--------|:----------|:------|
+| ◆ | [**NEXA**](https://github.com/NamithRN/NEXA-ASSISTANT) | AI assistant with a chat UI, powered by NVIDIA NIM | `Python` |
+| ◆ | [**RagaDetector**](https://raagamdetector.netlify.app/) | listens to your mic and identifies Carnatic ragas in real time | `Python` `audio` |
+| ◆ | [**OpenVyapari**](https://openvyapari.vercel.app/) | free, universal business management platform | `React` |
+| ◆ | [**PaperFlow**](https://paperfloww.vercel.app/) | PDF studio with 55+ templates — no sign-ups, no watermarks | `React` `TS` |
+| ◆ | [**Folio**](https://folio-two-beige.vercel.app/) | open-source portfolio generator with a visual editor | `React` `TS` |
+| ◆ | [**AttendX**](https://github.com/NamithRN/AttendX) | face-recognition attendance, local-first and privacy-focused | `FastAPI` `OpenCV` |
+| ◆ | [**StackSpace**](https://codehub-alpha-seven.vercel.app/) | a place to keep every build organised | `React` |
+| ◆ | [**KeyStudio**](https://keystudio-inky.vercel.app/) | keyboard MIDI note recorder for catching ideas fast | `Web MIDI` |
+
+<sub>→ <a href="https://github.com/NamithRN?tab=repositories">all repositories</a></sub>
+
+### `~/stack`
+
+|  |  |
+|:--|:--|
+| `languages` | TypeScript · JavaScript · Python · Java · Kotlin · C++ |
+| `frontend` | React · Next.js · Vite · HTML · CSS |
+| `backend` | Node.js · FastAPI |
+| `mobile` | Flutter |
+| `hardware` | Arduino · sensors · robotics |
+| `ai / data` | OpenCV · speech · audio DSP |
+| `tools` | Git · VS Code · Figma · Vercel |
+
+### `~/telemetry`
+
+<p>
+  <img src="https://img.shields.io/github/followers/NamithRN?style=flat-square&label=followers&labelColor=0b1012&color=3DE8A0&logo=github&logoColor=3DE8A0" alt="followers" height="22" />
+  <img src="https://img.shields.io/badge/focus-open%20source-6FE3F2?style=flat-square&labelColor=0b1012" alt="focus: open source" height="22" />
+  <img src="https://img.shields.io/badge/based-Kerala,%20India-F2D06B?style=flat-square&labelColor=0b1012" alt="based in Kerala, India" height="22" />
+  <img src="https://img.shields.io/badge/status-building-3DE8A0?style=flat-square&labelColor=0b1012" alt="status: building" height="22" />
+</p>
+
+<details>
+<summary><code>expand --stats</code></summary>
+
+<br />
+
+<img height="150" src="https://github-readme-stats-eight-theta.vercel.app/api?username=NamithRN&show_icons=true&hide_border=true&bg_color=0b1012&title_color=3DE8A0&text_color=CFF7E8&icon_color=6FE3F2&include_all_commits=true&count_private=true" alt="GitHub stats" />
+<img height="150" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=NamithRN&layout=compact&langs_count=8&hide_border=true&bg_color=0b1012&title_color=3DE8A0&text_color=CFF7E8" alt="Top languages" />
+
+<br />
+
+<img src="https://streak-stats.demolab.com/?user=NamithRN&hide_border=true&background=0b1012&stroke=1E2A2C&ring=3DE8A0&fire=6FE3F2&currStreakLabel=3DE8A0&sideLabels=CFF7E8&dates=6B8580&currStreakNum=CFF7E8&sideNums=CFF7E8" alt="Contribution streak" />
+
+</details>
+
+<br />
+
+<div align="center">
+  <a href="https://namithrn.vercel.app/">
+    <img src="./assets/signoff.svg" alt="sign-off: always learning, always creating" width="880" />
+  </a>
+</div>
