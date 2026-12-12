@@ -47,7 +47,7 @@ def build():
     p = Panel(H, "about", "Advancements: taking inventory, singer of ragas, "
               "redstone engineer, open source. Current quests listed in a terminal.")
     p.bg_layer("stone")
-    p.add(p.badge("03", "Advancements", 34))
+    p.add(p.badge("05", "Advancements", 34))
 
     # ---- header line
     p.add(p.anim_in(

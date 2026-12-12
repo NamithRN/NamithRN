@@ -84,7 +84,7 @@ def build():
               "speech, audio DSP, Arduino, electronics, robotics, music.")
 
     p.bg_layer("stone")
-    p.add(p.badge("02", "Inventory", 34))
+    p.add(p.badge("03", "Inventory", 34))
 
     # ============================================================ chest GUI
     gx, gy = 30, 62
