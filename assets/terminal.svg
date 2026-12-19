@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="term-t term-d">
+<title id="term-t">Namith's terminal</title>
+<desc id="term-d">A terminal window that types out whoami, cat stack.txt, ls quests/ and open-to, revealing the answers line by line.</desc>
+<defs>
+  <clipPath id="c1"><rect x="20" y="62" width="0" height="34"><animate attributeName="width" from="0" to="215" begin="0.6s" dur="0.6s" fill="freeze"/></rect></clipPath>
+  <clipPath id="c2"><rect x="20" y="126" width="0" height="34"><animate attributeName="width" from="0" to="282" begin="2.0s" dur="0.9s" fill="freeze"/></rect></clipPath>
+  <clipPath id="c3"><rect x="20" y="198" width="0" height="34"><animate attributeName="width" from="0" to="256" begin="3.6s" dur="0.8s" fill="freeze"/></rect></clipPath>
+  <clipPath id="c4"><rect x="20" y="270" width="0" height="34"><animate attributeName="width" from="0" to="432" begin="5.2s" dur="1.2s" fill="freeze"/></rect></clipPath>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#120c1c"/>
+    <stop offset="1" stop-color="#0b0712"/>
+  </linearGradient>
+  <style>
+    .mono{font-family:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;font-size:15px}
+    .blink{animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .flicker{animation:flick 6s ease-in-out infinite}
+    @keyframes flick{0%,100%{opacity:1}50%{opacity:.82}}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important}}
+  </style>
+</defs>
+
+<rect x="10" y="10" width="880" height="400" rx="14" fill="url(#win)" stroke="#3a2a4d" stroke-width="1.5"/>
+<path d="M10 46V24a14 14 0 0 1 14-14h852a14 14 0 0 1 14 14v22Z" fill="#1a1226"/>
+<circle cx="34" cy="28" r="6" fill="#ff5f87"/>
+<circle cx="54" cy="28" r="6" fill="#ffc66d"/>
+<circle cx="74" cy="28" r="6" fill="#8be9a6"/>
+<text x="450" y="32" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#8c7fa3">namith — zsh — 80×24</text>
+
+<g class="mono flicker">
+  <!-- 1 -->
+  <g clip-path="url(#c1)"><text x="26" y="86"><tspan fill="#8be9a6">namith@kerala</tspan><tspan fill="#8fb6ff">:~</tspan><tspan fill="#ff9fbd">$ </tspan><tspan fill="#f5f0ff">whoami</tspan></text></g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.4s" dur="0.5s" fill="freeze"/>
+    <text x="26" y="114" fill="#ffd1e1" font-weight="700">Namith RN</text>
+    <text x="26" y="134" fill="#c9bde0">Developer · Carnatic singer · keyboard player · Thiruvananthapuram, Kerala</text>
+  </g>
+
+  <!-- 2 -->
+  <g clip-path="url(#c2)"><text x="26" y="158"><tspan fill="#8be9a6">namith@kerala</tspan><tspan fill="#8fb6ff">:~</tspan><tspan fill="#ff9fbd">$ </tspan><tspan fill="#f5f0ff">cat stack.txt</tspan></text></g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="2.9s" dur="0.5s" fill="freeze"/>
+    <text x="26" y="186" fill="#c9bde0">Python · JavaScript · React · Audio analysis · Face recognition · NVIDIA NIM</text>
+  </g>
+
+  <!-- 3 -->
+  <g clip-path="url(#c3)"><text x="26" y="230"><tspan fill="#8be9a6">namith@kerala</tspan><tspan fill="#8fb6ff">:~</tspan><tspan fill="#ff9fbd">$ </tspan><tspan fill="#f5f0ff">ls quests/</tspan></text></g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.4s" dur="0.5s" fill="freeze"/>
+    <text x="26" y="258" fill="#8fb6ff">PaperFlow   RagaDetector   NEXA   OpenVyapari   Folio   AttendX</text>
+  </g>
+
+  <!-- 4 -->
+  <g clip-path="url(#c4)"><text x="26" y="302"><tspan fill="#8be9a6">namith@kerala</tspan><tspan fill="#8fb6ff">:~</tspan><tspan fill="#ff9fbd">$ </tspan><tspan fill="#f5f0ff">open-to --collab --internship</tspan></text></g>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="6.4s" dur="0.5s" fill="freeze"/>
+    <text x="26" y="330" fill="#8be9a6">✔ open-source collaborations &amp; internship opportunities</text>
+  </g>
+
+  <!-- prompt -->
+  <text x="26" y="374"><tspan fill="#8be9a6">namith@kerala</tspan><tspan fill="#8fb6ff">:~</tspan><tspan fill="#ff9fbd">$ </tspan></text>
+</g>
+<rect class="blink" x="180" y="358" width="9" height="18" fill="#ffd1e1"/>
+</svg>
