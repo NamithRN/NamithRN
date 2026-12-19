@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="120" viewBox="0 0 960 120" role="img" aria-labelledby="title">
-<title id="title">A pixel Creeper walks in, flashes, explodes and respawns. Session active.</title>
+<title id="title">Final battle: a pixel Creeper charges a skeleton beneath falling sakura petals, then respawns.</title>
 <defs>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
   <feGaussianBlur stdDeviation="2"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -58,9 +58,9 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 </style>
 <rect x="0" y="0" width="960" height="120" fill="#000"/>
 <rect x="12" y="0" width="936" height="108" fill="url(#grid)"/>
-<g class="crt" filter="url(#glow)"><path d="M14 0V98Q14 106 22 106H938Q946 106 946 98V0" stroke="#00ff00" stroke-width="3" fill="none"/></g>
-<text x="40" y="65" font-size="14" fill="#00bd43" text-anchor="start" textLength="210" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">PID 1337 · SESSION ACTIVE</text>
-<text x="920" y="65" font-size="14" fill="#00bd43" text-anchor="end" textLength="218.4" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">press any key to continue_</text>
+<g class="crt" filter="url(#glow)"><path d="M14 0V98Q14 106 22 106H938Q946 106 946 98V0" stroke="#ff6f9f" stroke-width="3" fill="none"/></g>
+<text x="40" y="65" font-size="14" fill="#f2a6bf" text-anchor="start" textLength="210" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">PID 1337 · SESSION ACTIVE</text>
+<text x="920" y="65" font-size="14" fill="#f2a6bf" text-anchor="end" textLength="218.4" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">press any key to continue_</text>
 <g class="scene" transform="translate(480 52)" shape-rendering="crispEdges">
 <g class="approach">
 <rect x="-23" y="36" width="46" height="3" fill="#005721"/>
@@ -83,49 +83,49 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <rect x="4" y="11" width="2" height="1" fill="#041a0b"/>
 </g>
 </g></g></g>
-<text x="40" y="-14" font-size="14" fill="#ffd84d" text-anchor="start" textLength="50.4" lengthAdjust="spacingAndGlyphs" opacity="0" class="hiss">Sss...</text>
+<text x="40" y="-14" font-size="14" fill="#ffd18a" text-anchor="start" textLength="50.4" lengthAdjust="spacingAndGlyphs" opacity="0" class="hiss">Sss...</text>
 <g class="impact" opacity="0" filter="url(#glow)">
   <path fill="#73fa47" d="M-11-37h22v10h16v16h11v22H27v16H11v10h-22V27h-16V11h-11v-22h11v-16h16Z"/>
   <path fill="#ffd84d" d="M-20-23h40v10h8v26h-8v10h-40V13h-8v-26h8Z"/>
   <path fill="#fff" d="M-7-29H7v19h12v5h40V5H19v5H7v19H-7V10h-12V5h-40V-5h40v-5h12Z"/>
 </g>
-<rect x="-2" y="-2" width="4" height="4" fill="#eaffea" class="debris" opacity="0" style="--x:66px;--y:0px;--end-x:86px;--end-y:24px"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#fff0f5" class="debris" opacity="0" style="--x:66px;--y:0px;--end-x:86px;--end-y:24px"/>
 <rect x="-2" y="-2" width="4" height="4" fill="#7ffc51" class="debris" opacity="0" style="--x:82px;--y:7px;--end-x:107px;--end-y:23px"/>
-<rect x="-3" y="-3" width="6" height="6" fill="#ffd84d" class="debris" opacity="0" style="--x:75px;--y:12px;--end-x:98px;--end-y:46px"/>
+<rect x="-3" y="-3" width="6" height="6" fill="#ffd18a" class="debris" opacity="0" style="--x:75px;--y:12px;--end-x:98px;--end-y:46px"/>
 <rect x="-2" y="-2" width="4" height="4" fill="#20b647" class="debris" opacity="0" style="--x:72px;--y:11px;--end-x:94px;--end-y:44px"/>
-<rect x="-3" y="-3" width="6" height="6" fill="#eaffea" class="debris" opacity="0" style="--x:57px;--y:15px;--end-x:74px;--end-y:44px"/>
+<rect x="-3" y="-3" width="6" height="6" fill="#fff0f5" class="debris" opacity="0" style="--x:57px;--y:15px;--end-x:74px;--end-y:44px"/>
 <rect x="-5" y="-5" width="10" height="10" fill="#7ffc51" class="debris" opacity="0" style="--x:83px;--y:26px;--end-x:108px;--end-y:44px"/>
-<rect x="-2" y="-2" width="4" height="4" fill="#ffd84d" class="debris" opacity="0" style="--x:77px;--y:18px;--end-x:100px;--end-y:30px"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#ffd18a" class="debris" opacity="0" style="--x:77px;--y:18px;--end-x:100px;--end-y:30px"/>
 <rect x="-3" y="-3" width="6" height="6" fill="#20b647" class="debris" opacity="0" style="--x:47px;--y:27px;--end-x:61px;--end-y:45px"/>
-<rect x="-4" y="-4" width="8" height="8" fill="#eaffea" class="debris" opacity="0" style="--x:26px;--y:31px;--end-x:34px;--end-y:47px"/>
+<rect x="-4" y="-4" width="8" height="8" fill="#fff0f5" class="debris" opacity="0" style="--x:26px;--y:31px;--end-x:34px;--end-y:47px"/>
 <rect x="-3" y="-3" width="6" height="6" fill="#7ffc51" class="debris" opacity="0" style="--x:8px;--y:26px;--end-x:10px;--end-y:47px"/>
-<rect x="-2" y="-2" width="4" height="4" fill="#ffd84d" class="debris" opacity="0" style="--x:-11px;--y:41px;--end-x:-14px;--end-y:47px"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#ffd18a" class="debris" opacity="0" style="--x:-11px;--y:41px;--end-x:-14px;--end-y:47px"/>
 <rect x="-3" y="-3" width="6" height="6" fill="#20b647" class="debris" opacity="0" style="--x:-22px;--y:30px;--end-x:-29px;--end-y:47px"/>
-<rect x="-2" y="-2" width="4" height="4" fill="#eaffea" class="debris" opacity="0" style="--x:-33px;--y:29px;--end-x:-43px;--end-y:43px"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#fff0f5" class="debris" opacity="0" style="--x:-33px;--y:29px;--end-x:-43px;--end-y:43px"/>
 <rect x="-3" y="-3" width="6" height="6" fill="#7ffc51" class="debris" opacity="0" style="--x:-72px;--y:28px;--end-x:-94px;--end-y:46px"/>
-<rect x="-4" y="-4" width="8" height="8" fill="#ffd84d" class="debris" opacity="0" style="--x:-81px;--y:32px;--end-x:-105px;--end-y:47px"/>
+<rect x="-4" y="-4" width="8" height="8" fill="#ffd18a" class="debris" opacity="0" style="--x:-81px;--y:32px;--end-x:-105px;--end-y:47px"/>
 <rect x="-3" y="-3" width="6" height="6" fill="#20b647" class="debris" opacity="0" style="--x:-84px;--y:25px;--end-x:-109px;--end-y:47px"/>
-<rect x="-4" y="-4" width="8" height="8" fill="#eaffea" class="debris" opacity="0" style="--x:-62px;--y:13px;--end-x:-81px;--end-y:34px"/>
+<rect x="-4" y="-4" width="8" height="8" fill="#fff0f5" class="debris" opacity="0" style="--x:-62px;--y:13px;--end-x:-81px;--end-y:34px"/>
 <rect x="-5" y="-5" width="10" height="10" fill="#7ffc51" class="debris" opacity="0" style="--x:-101px;--y:12px;--end-x:-131px;--end-y:39px"/>
-<rect x="-4" y="-4" width="8" height="8" fill="#ffd84d" class="debris" opacity="0" style="--x:-145px;--y:7px;--end-x:-188px;--end-y:25px"/>
+<rect x="-4" y="-4" width="8" height="8" fill="#ffd18a" class="debris" opacity="0" style="--x:-145px;--y:7px;--end-x:-188px;--end-y:25px"/>
 <rect x="-3" y="-3" width="6" height="6" fill="#20b647" class="debris" opacity="0" style="--x:-77px;--y:0px;--end-x:-100px;--end-y:29px"/>
-<rect x="-4" y="-4" width="8" height="8" fill="#eaffea" class="debris" opacity="0" style="--x:-142px;--y:-6px;--end-x:-185px;--end-y:8px"/>
+<rect x="-4" y="-4" width="8" height="8" fill="#fff0f5" class="debris" opacity="0" style="--x:-142px;--y:-6px;--end-x:-185px;--end-y:8px"/>
 <rect x="-2" y="-2" width="4" height="4" fill="#7ffc51" class="debris" opacity="0" style="--x:-82px;--y:-8px;--end-x:-107px;--end-y:23px"/>
-<rect x="-2" y="-2" width="4" height="4" fill="#ffd84d" class="debris" opacity="0" style="--x:-99px;--y:-20px;--end-x:-129px;--end-y:13px"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#ffd18a" class="debris" opacity="0" style="--x:-99px;--y:-20px;--end-x:-129px;--end-y:13px"/>
 <rect x="-4" y="-4" width="8" height="8" fill="#20b647" class="debris" opacity="0" style="--x:-92px;--y:-18px;--end-x:-120px;--end-y:14px"/>
-<rect x="-5" y="-5" width="10" height="10" fill="#eaffea" class="debris" opacity="0" style="--x:-61px;--y:-17px;--end-x:-79px;--end-y:1px"/>
+<rect x="-5" y="-5" width="10" height="10" fill="#fff0f5" class="debris" opacity="0" style="--x:-61px;--y:-17px;--end-x:-79px;--end-y:1px"/>
 <rect x="-5" y="-5" width="10" height="10" fill="#7ffc51" class="debris" opacity="0" style="--x:-59px;--y:-28px;--end-x:-77px;--end-y:-15px"/>
-<rect x="-2" y="-2" width="4" height="4" fill="#ffd84d" class="debris" opacity="0" style="--x:-55px;--y:-38px;--end-x:-72px;--end-y:-18px"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#ffd18a" class="debris" opacity="0" style="--x:-55px;--y:-38px;--end-x:-72px;--end-y:-18px"/>
 <rect x="-2" y="-2" width="4" height="4" fill="#20b647" class="debris" opacity="0" style="--x:-19px;--y:-39px;--end-x:-25px;--end-y:-21px"/>
-<rect x="-3" y="-3" width="6" height="6" fill="#eaffea" class="debris" opacity="0" style="--x:-7px;--y:-30px;--end-x:-9px;--end-y:4px"/>
+<rect x="-3" y="-3" width="6" height="6" fill="#fff0f5" class="debris" opacity="0" style="--x:-7px;--y:-30px;--end-x:-9px;--end-y:4px"/>
 <rect x="-2" y="-2" width="4" height="4" fill="#7ffc51" class="debris" opacity="0" style="--x:7px;--y:-35px;--end-x:9px;--end-y:-8px"/>
-<rect x="-4" y="-4" width="8" height="8" fill="#ffd84d" class="debris" opacity="0" style="--x:35px;--y:-35px;--end-x:46px;--end-y:-12px"/>
+<rect x="-4" y="-4" width="8" height="8" fill="#ffd18a" class="debris" opacity="0" style="--x:35px;--y:-35px;--end-x:46px;--end-y:-12px"/>
 <rect x="-2" y="-2" width="4" height="4" fill="#20b647" class="debris" opacity="0" style="--x:57px;--y:-32px;--end-x:74px;--end-y:-17px"/>
-<rect x="-5" y="-5" width="10" height="10" fill="#eaffea" class="debris" opacity="0" style="--x:69px;--y:-20px;--end-x:90px;--end-y:-8px"/>
+<rect x="-5" y="-5" width="10" height="10" fill="#fff0f5" class="debris" opacity="0" style="--x:69px;--y:-20px;--end-x:90px;--end-y:-8px"/>
 <rect x="-5" y="-5" width="10" height="10" fill="#7ffc51" class="debris" opacity="0" style="--x:66px;--y:-26px;--end-x:86px;--end-y:-3px"/>
-<rect x="-2" y="-2" width="4" height="4" fill="#ffd84d" class="debris" opacity="0" style="--x:75px;--y:-12px;--end-x:98px;--end-y:12px"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#ffd18a" class="debris" opacity="0" style="--x:75px;--y:-12px;--end-x:98px;--end-y:12px"/>
 <rect x="-5" y="-5" width="10" height="10" fill="#20b647" class="debris" opacity="0" style="--x:122px;--y:-14px;--end-x:159px;--end-y:3px"/>
-<rect x="-2" y="-2" width="4" height="4" fill="#eaffea" class="debris" opacity="0" style="--x:66px;--y:-8px;--end-x:86px;--end-y:22px"/>
+<rect x="-2" y="-2" width="4" height="4" fill="#fff0f5" class="debris" opacity="0" style="--x:66px;--y:-8px;--end-x:86px;--end-y:22px"/>
 <rect x="-3" y="-3" width="6" height="6" fill="#7ffc51" class="debris" opacity="0" style="--x:141px;--y:-3px;--end-x:183px;--end-y:15px"/>
 </g>
 <rect x="0" y="0" width="960" height="120" fill="url(#scan)"/>

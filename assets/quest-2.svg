@@ -24,20 +24,20 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 </style>
 <rect x="0" y="0" width="480" height="200" fill="#000"/>
 <rect x="0" y="0" width="468" height="200" fill="url(#grid)"/>
-<g class="crt" filter="url(#glow)"><rect x="464.5" y="0" width="3" height="200" fill="#00ff00"/></g>
-<rect x="16" y="12" width="424" height="176" fill="#001a06" rx="4" stroke="#00a83a" stroke-opacity="0.75"/>
-<text x="32" y="36" font-size="12" fill="#44a85b" text-anchor="start" textLength="72" lengthAdjust="spacingAndGlyphs">◆ QUEST 02</text>
-<rect x="316" y="22" width="108" height="20" fill="none" rx="3" stroke="#ffd84d"/>
-<rect x="316" y="22" width="108" height="20" fill="#ffd84d" rx="3" fill-opacity="0.18" class="pulse"/>
-<text x="370" y="36" font-size="12" fill="#ffd84d" text-anchor="middle" textLength="79.2" lengthAdjust="spacingAndGlyphs">IN PROGRESS</text>
-<text x="32" y="68" font-size="20" fill="#00ff00" text-anchor="start" textLength="144" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">RagaDetector</text>
-<rect x="32" y="78" width="392" height="1" fill="#00a83a" opacity="0.4"/>
-<text x="32" y="96" font-size="13" fill="#00bd43" text-anchor="start" textLength="374.4" lengthAdjust="spacingAndGlyphs">Sing into a microphone and identify the Carnatic</text>
-<text x="32" y="114" font-size="13" fill="#00bd43" text-anchor="start" textLength="382.2" lengthAdjust="spacingAndGlyphs">raga in real time. Python listens for patterns in</text>
-<text x="32" y="132" font-size="13" fill="#00bd43" text-anchor="start" textLength="85.8" lengthAdjust="spacingAndGlyphs">the melody.</text>
+<g class="crt" filter="url(#glow)"><rect x="464.5" y="0" width="3" height="200" fill="#ff6f9f"/></g>
+<rect x="16" y="12" width="424" height="176" fill="#190b19" rx="4" stroke="#ad426d" stroke-opacity="0.75"/>
+<text x="32" y="36" font-size="12" fill="#bd718d" text-anchor="start" textLength="72" lengthAdjust="spacingAndGlyphs">◆ QUEST 02</text>
+<rect x="316" y="22" width="108" height="20" fill="none" rx="3" stroke="#ffd18a"/>
+<rect x="316" y="22" width="108" height="20" fill="#ffd18a" rx="3" fill-opacity="0.18" class="pulse"/>
+<text x="370" y="36" font-size="12" fill="#ffd18a" text-anchor="middle" textLength="79.2" lengthAdjust="spacingAndGlyphs">IN PROGRESS</text>
+<text x="32" y="68" font-size="20" fill="#ff6f9f" text-anchor="start" textLength="144" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">RagaDetector</text>
+<rect x="32" y="78" width="392" height="1" fill="#ad426d" opacity="0.4"/>
+<text x="32" y="96" font-size="13" fill="#f2a6bf" text-anchor="start" textLength="374.4" lengthAdjust="spacingAndGlyphs">Sing into a microphone and identify the Carnatic</text>
+<text x="32" y="114" font-size="13" fill="#f2a6bf" text-anchor="start" textLength="382.2" lengthAdjust="spacingAndGlyphs">raga in real time. Python listens for patterns in</text>
+<text x="32" y="132" font-size="13" fill="#f2a6bf" text-anchor="start" textLength="85.8" lengthAdjust="spacingAndGlyphs">the melody.</text>
 <rect x="32" y="163" width="10" height="10" fill="#3572A5"/>
-<text x="48" y="172" font-size="12" fill="#00ff00" text-anchor="start" textLength="43.2" lengthAdjust="spacingAndGlyphs">Python</text>
-<text x="138" y="172" font-size="12" fill="#00bd43" text-anchor="start" textLength="208.8" lengthAdjust="spacingAndGlyphs">★ 2   forks 0   played Aug 11</text>
-<text x="424" y="172" font-size="12" fill="#00ff00" text-anchor="end" textLength="50.4" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">OPEN &gt;&gt;</text>
+<text x="48" y="172" font-size="12" fill="#ff6f9f" text-anchor="start" textLength="43.2" lengthAdjust="spacingAndGlyphs">Python</text>
+<text x="138" y="172" font-size="12" fill="#f2a6bf" text-anchor="start" textLength="208.8" lengthAdjust="spacingAndGlyphs">★ 2   forks 0   played Aug 11</text>
+<text x="424" y="172" font-size="12" fill="#ff6f9f" text-anchor="end" textLength="50.4" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">OPEN &gt;&gt;</text>
 <rect x="0" y="0" width="480" height="200" fill="url(#scan)"/>
 </svg>

@@ -4,13 +4,13 @@ from html import escape
 import os
 
 WIDTH = 960
-GREEN = '#00ff00'
-INK = '#001a06'
-LINE = '#00a83a'
-BODY = '#00bd43'
-LABEL = '#44a85b'
-WHITE = '#eaffea'
-GOLD = '#ffd84d'
+GREEN = '#ff6f9f'
+INK = '#190b19'
+LINE = '#ad426d'
+BODY = '#f2a6bf'
+LABEL = '#bd718d'
+WHITE = '#fff0f5'
+GOLD = '#ffd18a'
 GLOW = 'url(#glow)'
 STATIC = os.environ.get('STATIC') == '1'
 

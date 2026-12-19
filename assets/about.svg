@@ -24,45 +24,45 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 </style>
 <rect x="0" y="0" width="960" height="368" fill="#000"/>
 <rect x="12" y="0" width="936" height="368" fill="url(#grid)"/>
-<g class="crt" filter="url(#glow)"><path d="M14 0V368M946 0V368" stroke="#00ff00" stroke-width="3" fill="none"/></g>
-<rect x="40" y="13" width="144" height="22" fill="#001a06" rx="3" stroke="#00a83a"/>
-<text x="50" y="28" font-size="12" fill="#00ff00" text-anchor="start" textLength="43.2" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[ 04 ]</text>
-<text x="101" y="28" font-size="12" fill="#eaffea" text-anchor="start" textLength="64.8" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">CHARACTER</text>
-<path d="M192 24H908" stroke="#00a83a" stroke-dasharray="6 4" opacity=".55"/>
-<path d="M917 19l5 5-5 5-5-5Z" fill="#00ff00" filter="url(#glow)"/>
-<text x="40" y="66" font-size="15" fill="#00ff00" text-anchor="start" textLength="171" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">&gt; cat character.txt</text>
-<text x="920" y="66" font-size="12" fill="#00bd43" text-anchor="end" textLength="136.8" lengthAdjust="spacingAndGlyphs">PLAYER 1 · NAMITHRN</text>
-<rect x="40" y="84" width="520" height="276" fill="#001a06" rx="4" stroke="#00a83a" stroke-opacity="0.75"/>
-<text x="54" y="106" font-size="12" fill="#44a85b" text-anchor="start" textLength="108" lengthAdjust="spacingAndGlyphs">CHARACTER SHEET</text>
-<text x="54" y="132" font-size="12" fill="#44a85b" text-anchor="start" textLength="28.8" lengthAdjust="spacingAndGlyphs">NAME</text>
-<text x="150" y="132" font-size="13" fill="#00ff00" text-anchor="start" textLength="156" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">Namith RN (NamithRN)</text>
-<text x="54" y="163" font-size="12" fill="#44a85b" text-anchor="start" textLength="36" lengthAdjust="spacingAndGlyphs">CLASS</text>
-<text x="150" y="163" font-size="13" fill="#00ff00" text-anchor="start" textLength="273" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">Developer, Singer &amp; Instrumentalist</text>
-<text x="54" y="194" font-size="12" fill="#44a85b" text-anchor="start" textLength="43.2" lengthAdjust="spacingAndGlyphs">ORIGIN</text>
-<text x="150" y="194" font-size="13" fill="#00ff00" text-anchor="start" textLength="265.2" lengthAdjust="spacingAndGlyphs">Thiruvananthapuram · Kerala, India</text>
-<text x="54" y="225" font-size="12" fill="#44a85b" text-anchor="start" textLength="64.8" lengthAdjust="spacingAndGlyphs">SPECIALTY</text>
-<text x="150" y="225" font-size="13" fill="#00ff00" text-anchor="start" textLength="312" lengthAdjust="spacingAndGlyphs">Web apps, audio DSP and embedded systems</text>
-<rect x="54" y="259" width="492" height="1" fill="#00a83a" opacity="0.4"/>
-<text x="54" y="279" font-size="13" fill="#00bd43" text-anchor="start" textLength="475.8" lengthAdjust="spacingAndGlyphs">I sing Carnatic music and play the keyboard. Could a computer</text>
-<text x="54" y="301" font-size="13" fill="#00bd43" text-anchor="start" textLength="444.6" lengthAdjust="spacingAndGlyphs">recognise the raga I was singing? I built RagaDetector to</text>
-<text x="54" y="323" font-size="13" fill="#00bd43" text-anchor="start" textLength="312" lengthAdjust="spacingAndGlyphs">find out, using Python and a microphone.</text>
-<rect x="580" y="84" width="340" height="276" fill="#001a06" rx="4" stroke="#00a83a" stroke-opacity="0.75"/>
-<text x="594" y="106" font-size="12" fill="#44a85b" text-anchor="start" textLength="100.8" lengthAdjust="spacingAndGlyphs">ACTIVE EFFECTS</text>
-<text x="594" y="130" font-size="12" fill="#ffd84d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[+]</text>
-<text x="624" y="130" font-size="12" fill="#44a85b" text-anchor="start" textLength="57.6" lengthAdjust="spacingAndGlyphs">BUILDING</text>
-<text x="624" y="147" font-size="13" fill="#00ff00" text-anchor="start" textLength="226.2" lengthAdjust="spacingAndGlyphs">PaperFlow, NEXA and tools for</text>
-<text x="624" y="163" font-size="13" fill="#00ff00" text-anchor="start" textLength="70.2" lengthAdjust="spacingAndGlyphs">musicians</text>
-<text x="594" y="188" font-size="12" fill="#ffd84d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[&amp;]</text>
-<text x="624" y="188" font-size="12" fill="#44a85b" text-anchor="start" textLength="93.6" lengthAdjust="spacingAndGlyphs">SEEKING PARTY</text>
-<text x="624" y="205" font-size="13" fill="#00ff00" text-anchor="start" textLength="234" lengthAdjust="spacingAndGlyphs">Open-source collaborations and</text>
-<text x="624" y="221" font-size="13" fill="#00ff00" text-anchor="start" textLength="85.8" lengthAdjust="spacingAndGlyphs">internships</text>
-<text x="594" y="246" font-size="12" fill="#ffd84d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[?]</text>
-<text x="624" y="246" font-size="12" fill="#44a85b" text-anchor="start" textLength="86.4" lengthAdjust="spacingAndGlyphs">ASK ME ABOUT</text>
-<text x="624" y="263" font-size="13" fill="#00ff00" text-anchor="start" textLength="249.6" lengthAdjust="spacingAndGlyphs">React, FastAPI, computer vision,</text>
-<text x="624" y="279" font-size="13" fill="#00ff00" text-anchor="start" textLength="156" lengthAdjust="spacingAndGlyphs">Arduino and robotics</text>
-<text x="594" y="304" font-size="12" fill="#ffd84d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[!]</text>
-<text x="624" y="304" font-size="12" fill="#44a85b" text-anchor="start" textLength="64.8" lengthAdjust="spacingAndGlyphs">ON REPEAT</text>
-<text x="624" y="321" font-size="13" fill="#00ff00" text-anchor="start" textLength="109.2" lengthAdjust="spacingAndGlyphs">Oru Kaathilola</text>
-<text x="624" y="337" font-size="13" fill="#00ff00" text-anchor="start" textLength="101.4" lengthAdjust="spacingAndGlyphs">Vettom (2004)</text>
+<g class="crt" filter="url(#glow)"><path d="M14 0V368M946 0V368" stroke="#ff6f9f" stroke-width="3" fill="none"/></g>
+<rect x="40" y="13" width="144" height="22" fill="#190b19" rx="3" stroke="#ad426d"/>
+<text x="50" y="28" font-size="12" fill="#ff6f9f" text-anchor="start" textLength="43.2" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[ 04 ]</text>
+<text x="101" y="28" font-size="12" fill="#fff0f5" text-anchor="start" textLength="64.8" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">CHARACTER</text>
+<path d="M192 24H908" stroke="#ad426d" stroke-dasharray="6 4" opacity=".55"/>
+<path d="M917 19l5 5-5 5-5-5Z" fill="#ff6f9f" filter="url(#glow)"/>
+<text x="40" y="66" font-size="15" fill="#ff6f9f" text-anchor="start" textLength="171" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">&gt; cat character.txt</text>
+<text x="920" y="66" font-size="12" fill="#f2a6bf" text-anchor="end" textLength="136.8" lengthAdjust="spacingAndGlyphs">PLAYER 1 · NAMITHRN</text>
+<rect x="40" y="84" width="520" height="276" fill="#190b19" rx="4" stroke="#ad426d" stroke-opacity="0.75"/>
+<text x="54" y="106" font-size="12" fill="#bd718d" text-anchor="start" textLength="108" lengthAdjust="spacingAndGlyphs">CHARACTER SHEET</text>
+<text x="54" y="132" font-size="12" fill="#bd718d" text-anchor="start" textLength="28.8" lengthAdjust="spacingAndGlyphs">NAME</text>
+<text x="150" y="132" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="156" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">Namith RN (NamithRN)</text>
+<text x="54" y="163" font-size="12" fill="#bd718d" text-anchor="start" textLength="36" lengthAdjust="spacingAndGlyphs">CLASS</text>
+<text x="150" y="163" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="273" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">Developer, Singer &amp; Instrumentalist</text>
+<text x="54" y="194" font-size="12" fill="#bd718d" text-anchor="start" textLength="43.2" lengthAdjust="spacingAndGlyphs">ORIGIN</text>
+<text x="150" y="194" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="265.2" lengthAdjust="spacingAndGlyphs">Thiruvananthapuram · Kerala, India</text>
+<text x="54" y="225" font-size="12" fill="#bd718d" text-anchor="start" textLength="64.8" lengthAdjust="spacingAndGlyphs">SPECIALTY</text>
+<text x="150" y="225" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="312" lengthAdjust="spacingAndGlyphs">Web apps, audio DSP and embedded systems</text>
+<rect x="54" y="259" width="492" height="1" fill="#ad426d" opacity="0.4"/>
+<text x="54" y="279" font-size="13" fill="#f2a6bf" text-anchor="start" textLength="475.8" lengthAdjust="spacingAndGlyphs">I sing Carnatic music and play the keyboard. Could a computer</text>
+<text x="54" y="301" font-size="13" fill="#f2a6bf" text-anchor="start" textLength="444.6" lengthAdjust="spacingAndGlyphs">recognise the raga I was singing? I built RagaDetector to</text>
+<text x="54" y="323" font-size="13" fill="#f2a6bf" text-anchor="start" textLength="312" lengthAdjust="spacingAndGlyphs">find out, using Python and a microphone.</text>
+<rect x="580" y="84" width="340" height="276" fill="#190b19" rx="4" stroke="#ad426d" stroke-opacity="0.75"/>
+<text x="594" y="106" font-size="12" fill="#bd718d" text-anchor="start" textLength="100.8" lengthAdjust="spacingAndGlyphs">ACTIVE EFFECTS</text>
+<text x="594" y="130" font-size="12" fill="#ffd18a" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[+]</text>
+<text x="624" y="130" font-size="12" fill="#bd718d" text-anchor="start" textLength="57.6" lengthAdjust="spacingAndGlyphs">BUILDING</text>
+<text x="624" y="147" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="226.2" lengthAdjust="spacingAndGlyphs">PaperFlow, NEXA and tools for</text>
+<text x="624" y="163" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="70.2" lengthAdjust="spacingAndGlyphs">musicians</text>
+<text x="594" y="188" font-size="12" fill="#ffd18a" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[&amp;]</text>
+<text x="624" y="188" font-size="12" fill="#bd718d" text-anchor="start" textLength="93.6" lengthAdjust="spacingAndGlyphs">SEEKING PARTY</text>
+<text x="624" y="205" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="234" lengthAdjust="spacingAndGlyphs">Open-source collaborations and</text>
+<text x="624" y="221" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="85.8" lengthAdjust="spacingAndGlyphs">internships</text>
+<text x="594" y="246" font-size="12" fill="#ffd18a" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[?]</text>
+<text x="624" y="246" font-size="12" fill="#bd718d" text-anchor="start" textLength="86.4" lengthAdjust="spacingAndGlyphs">ASK ME ABOUT</text>
+<text x="624" y="263" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="249.6" lengthAdjust="spacingAndGlyphs">React, FastAPI, computer vision,</text>
+<text x="624" y="279" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="156" lengthAdjust="spacingAndGlyphs">Arduino and robotics</text>
+<text x="594" y="304" font-size="12" fill="#ffd18a" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">[!]</text>
+<text x="624" y="304" font-size="12" fill="#bd718d" text-anchor="start" textLength="64.8" lengthAdjust="spacingAndGlyphs">ON REPEAT</text>
+<text x="624" y="321" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="109.2" lengthAdjust="spacingAndGlyphs">Oru Kaathilola</text>
+<text x="624" y="337" font-size="13" fill="#ff6f9f" text-anchor="start" textLength="101.4" lengthAdjust="spacingAndGlyphs">Vettom (2004)</text>
 <rect x="0" y="0" width="960" height="368" fill="url(#scan)"/>
 </svg>

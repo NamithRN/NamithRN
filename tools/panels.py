@@ -11,9 +11,20 @@ ROLE = 'Developer, Singer & Instrumentalist'
 
 
 def header():
-    p = Panel('header', 320, f'Namith RN — {ROLE} from Kerala, India. TypeScript, Python, React and Next.js.')
+    p = Panel('header', 320, f'Namith RN — {ROLE} from Kerala, India. A sakura-lit katana duel: Creeper versus skeleton.')
+    p.animations.append('''.petal { transform-box:fill-box; transform-origin:center; animation:fall 7s ease-in-out infinite }
+    .petal:nth-of-type(2n) { animation-delay:-3s }
+    @keyframes fall { 0% { transform:translateY(-18px) rotate(0); opacity:0 } 20%,80% {opacity:.9} 100% {transform:translateY(170px) rotate(240deg);opacity:0} }
+    .blade { animation:draw 4s ease-in-out infinite; transform-origin:760px 206px }
+    @keyframes draw { 0%,25%,100% {transform:rotate(-8deg)} 45%,68% {transform:rotate(4deg)} }''')
     p.add('<g class="crt" filter="url(#glow)">',
           f'<path d="M14 58H946" stroke="{GREEN}" stroke-width="2" opacity=".6"/>')
+    p.add('<defs><radialGradient id="moon"><stop stop-color="#ffe4ef"/><stop offset="1" stop-color="#e98aad" stop-opacity=".08"/></radialGradient></defs>',
+          '<circle cx="820" cy="135" r="82" fill="url(#moon)"/>')
+    for i, (x, y) in enumerate(((720,92),(865,84),(790,175),(904,150),(685,188),(850,220),(750,235))):
+        p.add(f'<path class="petal" style="animation-delay:-{i*.71:.2f}s" d="M{x} {y}q-8-10 2-15q10 5-2 15Z" fill="#ff9fbd" opacity=".8"/>')
+    p.add('<g class="blade"><path d="M657 244L870 73Q891 59 887 72L680 258Z" fill="#fff0f5" stroke="#ffc6d8" stroke-width="3"/><path d="M650 246l22 19-12 13-24-21Z" fill="#b53e68"/><path d="M649 238l22 19" stroke="#ffd18a" stroke-width="5"/><path d="M635 276l-12 15" stroke="#ffd18a" stroke-width="7" stroke-linecap="round"/></g>',
+          '<path d="M756 218q-9-18 3-25q15-7 21 7q-3 14-24 18m-12 7q-17-13-7-24q13-7 20 4" fill="#ffcada" opacity=".65"/>')
     for x in (40, 64, 88):
         fill = GREEN if x == 88 else 'none'
         p.add(f'<circle cx="{x}" cy="36" r="7" stroke="{GREEN}" stroke-width="2" fill="{fill}"/>')

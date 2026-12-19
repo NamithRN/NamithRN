@@ -63,69 +63,69 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 </style>
 <rect x="0" y="0" width="960" height="400" fill="#000"/>
 <rect x="12" y="0" width="936" height="400" fill="url(#grid)"/>
-<g class="crt" filter="url(#glow)"><path d="M14 0V400M946 0V400" stroke="#00ff00" stroke-width="3" fill="none"/></g>
-<text x="40" y="30" font-size="15" fill="#00ff00" text-anchor="start" textLength="360" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">&gt; ./explore --dungeon &quot;my last 365 days&quot;</text>
-<text x="40" y="50" font-size="12" fill="#44a85b" text-anchor="start" textLength="597.6" lengthAdjust="spacingAndGlyphs">1 tile = 1 day  ·  dark stone = no activity  ·  brighter = more  ·  gold = best day</text>
-<rect x="690" y="10" width="230" height="32" fill="#00ff00" rx="6" class="pulse" filter="url(#bloom)"/>
-<rect x="690" y="10" width="230" height="32" fill="#003b0f" rx="6" stroke="#00ff00" stroke-width="2"/>
+<g class="crt" filter="url(#glow)"><path d="M14 0V400M946 0V400" stroke="#ff6f9f" stroke-width="3" fill="none"/></g>
+<text x="40" y="30" font-size="15" fill="#ff6f9f" text-anchor="start" textLength="360" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">&gt; ./explore --dungeon &quot;my last 365 days&quot;</text>
+<text x="40" y="50" font-size="12" fill="#bd718d" text-anchor="start" textLength="597.6" lengthAdjust="spacingAndGlyphs">1 tile = 1 day  ·  dark stone = no activity  ·  brighter = more  ·  gold = best day</text>
+<rect x="690" y="10" width="230" height="32" fill="#ff6f9f" rx="6" class="pulse" filter="url(#bloom)"/>
+<rect x="690" y="10" width="230" height="32" fill="#003b0f" rx="6" stroke="#ff6f9f" stroke-width="2"/>
 <g clip-path="url(#button)">
 <rect x="610" y="10" width="70" height="32" fill="url(#shine)" class="reflect"/>
 </g>
-<text x="708" y="31" font-size="15" fill="#eaffea" text-anchor="start" textLength="160" lengthAdjust="spacingAndGlyphs" filter="url(#glow)" letter-spacing="1">CLICK TO EXPLORE</text>
-<path class="arrows" fill="#00ff00" filter="url(#glow)" d="M886 19l9 7-9 7ZM896 19l9 7-9 7Z"/>
+<text x="708" y="31" font-size="15" fill="#fff0f5" text-anchor="start" textLength="160" lengthAdjust="spacingAndGlyphs" filter="url(#glow)" letter-spacing="1">CLICK TO EXPLORE</text>
+<path class="arrows" fill="#ff6f9f" filter="url(#glow)" d="M886 19l9 7-9 7ZM896 19l9 7-9 7Z"/>
 <g clip-path="url(#horizon)">
 <rect x="17" y="56" width="926" height="84" fill="url(#sky)"/>
 <path d="M674 68h5v1h-5ZM676 66h1v5h-1Z" fill="#9fffb0" class="star" style="animation-delay:-0.1s"/>
-<path d="M303 76h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-0.7s"/>
-<path d="M776 67h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-2.0s"/>
+<path d="M303 76h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-0.7s"/>
+<path d="M776 67h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-2.0s"/>
 <path d="M935 95h2v2h-2Z" fill="#9fffb0" class="star" style="animation-delay:-0.3s"/>
-<path d="M454 63h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-0.1s"/>
-<path d="M245 75h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-1.5s"/>
+<path d="M454 63h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-0.1s"/>
+<path d="M245 75h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-1.5s"/>
 <path d="M47 96h5v1h-5ZM49 94h1v5h-1Z" fill="#9fffb0" class="star" style="animation-delay:-0.6s"/>
-<path d="M687 105h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-1.6s"/>
-<path d="M247 89h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-1.8s"/>
+<path d="M687 105h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-1.6s"/>
+<path d="M247 89h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-1.8s"/>
 <path d="M850 61h2v2h-2Z" fill="#9fffb0" class="star" style="animation-delay:-2.3s"/>
-<path d="M185 105h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-1.3s"/>
-<path d="M306 70h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-0.6s"/>
+<path d="M185 105h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-1.3s"/>
+<path d="M306 70h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-0.6s"/>
 <path d="M801 82h5v1h-5ZM803 80h1v5h-1Z" fill="#9fffb0" class="star" style="animation-delay:-0.3s"/>
-<path d="M411 67h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-1.1s"/>
-<path d="M374 99h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-0.8s"/>
+<path d="M411 67h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-1.1s"/>
+<path d="M374 99h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-0.8s"/>
 <path d="M66 107h2v2h-2Z" fill="#9fffb0" class="star" style="animation-delay:-1.4s"/>
-<path d="M149 85h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-0.2s"/>
-<path d="M322 101h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-1.9s"/>
+<path d="M149 85h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-0.2s"/>
+<path d="M322 101h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-1.9s"/>
 <path d="M902 84h5v1h-5ZM904 82h1v5h-1Z" fill="#9fffb0" class="star" style="animation-delay:-1.7s"/>
-<path d="M743 65h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-0.1s"/>
-<path d="M255 110h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-0.9s"/>
+<path d="M743 65h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-0.1s"/>
+<path d="M255 110h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-0.9s"/>
 <path d="M103 75h2v2h-2Z" fill="#9fffb0" class="star" style="animation-delay:-2.6s"/>
-<path d="M411 78h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-1.4s"/>
-<path d="M876 84h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-0.5s"/>
+<path d="M411 78h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-1.4s"/>
+<path d="M876 84h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-0.5s"/>
 <path d="M383 74h5v1h-5ZM385 72h1v5h-1Z" fill="#9fffb0" class="star" style="animation-delay:-2.0s"/>
-<path d="M740 104h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-1.9s"/>
-<path d="M645 101h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-0.5s"/>
+<path d="M740 104h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-1.9s"/>
+<path d="M645 101h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-0.5s"/>
 <path d="M768 76h2v2h-2Z" fill="#9fffb0" class="star" style="animation-delay:-0.5s"/>
-<path d="M410 78h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-3.0s"/>
-<path d="M677 105h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-1.7s"/>
+<path d="M410 78h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-3.0s"/>
+<path d="M677 105h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-1.7s"/>
 <path d="M721 81h5v1h-5ZM723 79h1v5h-1Z" fill="#9fffb0" class="star" style="animation-delay:-2.5s"/>
-<path d="M816 64h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-0.7s"/>
-<path d="M54 81h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-1.2s"/>
+<path d="M816 64h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-0.7s"/>
+<path d="M54 81h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-1.2s"/>
 <path d="M89 74h2v2h-2Z" fill="#9fffb0" class="star" style="animation-delay:-2.7s"/>
-<path d="M602 106h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-0.9s"/>
-<path d="M693 92h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-1.2s"/>
+<path d="M602 106h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-0.9s"/>
+<path d="M693 92h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-1.2s"/>
 <path d="M678 90h5v1h-5ZM680 88h1v5h-1Z" fill="#9fffb0" class="star" style="animation-delay:-0.4s"/>
-<path d="M164 76h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-2.2s"/>
-<path d="M573 77h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-2.2s"/>
+<path d="M164 76h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-2.2s"/>
+<path d="M573 77h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-2.2s"/>
 <path d="M460 98h2v2h-2Z" fill="#9fffb0" class="star" style="animation-delay:-1.2s"/>
-<path d="M246 69h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-1.5s"/>
-<path d="M115 109h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-0.1s"/>
+<path d="M246 69h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-1.5s"/>
+<path d="M115 109h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-0.1s"/>
 <path d="M132 70h5v1h-5ZM134 68h1v5h-1Z" fill="#9fffb0" class="star" style="animation-delay:-1.9s"/>
-<path d="M833 104h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-1.3s"/>
-<path d="M87 85h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-1.1s"/>
+<path d="M833 104h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-1.3s"/>
+<path d="M87 85h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-1.1s"/>
 <path d="M501 94h2v2h-2Z" fill="#9fffb0" class="star" style="animation-delay:-0.8s"/>
-<path d="M588 61h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-2.0s"/>
-<path d="M139 104h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-2.7s"/>
+<path d="M588 61h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-2.0s"/>
+<path d="M139 104h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-2.7s"/>
 <path d="M788 78h5v1h-5ZM790 76h1v5h-1Z" fill="#9fffb0" class="star" style="animation-delay:-2.3s"/>
-<path d="M370 68h2v2h-2Z" fill="#eaffea" class="star" style="animation-delay:-0.9s"/>
-<path d="M183 90h1v1h-1Z" fill="#eaffea" class="star" style="animation-delay:-0.0s"/>
+<path d="M370 68h2v2h-2Z" fill="#fff0f5" class="star" style="animation-delay:-0.9s"/>
+<path d="M183 90h1v1h-1Z" fill="#fff0f5" class="star" style="animation-delay:-0.0s"/>
 <path d="M761 107h2v2h-2Z" fill="#9fffb0" class="star" style="animation-delay:-0.8s"/>
 <circle cx="853" cy="82" r="34" fill="url(#moon)"/>
 <circle cx="853" cy="82" r="14" fill="#e8ffe8" filter="url(#glow)"/><circle cx="862" cy="77" r="11" fill="#00060c"/>
@@ -147,12 +147,12 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <path d="M317 141v-12a10 10 0 0 1 20 0v12" stroke="#007c32"/>
 <path class="pulse" d="M308 118h3v6h-3Z" fill="#ffae2b" filter="url(#glow)"/>
 <path d="M344 116v12" stroke="#105521" stroke-width="2"/>
-<text x="349" y="124" font-size="10" fill="#44a85b" text-anchor="start" textLength="54" lengthAdjust="spacingAndGlyphs">DUNGEON ▼</text>
+<text x="349" y="124" font-size="10" fill="#bd718d" text-anchor="start" textLength="54" lengthAdjust="spacingAndGlyphs">DUNGEON ▼</text>
 </g>
-<text x="40" y="183" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Mon</text>
-<text x="40" y="215" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Wed</text>
-<text x="40" y="247" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Fri</text>
-<text x="76" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Dec</text>
+<text x="40" y="183" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Mon</text>
+<text x="40" y="215" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Wed</text>
+<text x="40" y="247" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Fri</text>
+<text x="76" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Dec</text>
 <use href="#wall" x="76" y="252"/>
 <use href="#wall" x="92" y="156"/>
 <use href="#wall" x="92" y="172"/>
@@ -172,7 +172,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="124" y="172"/>
 <use href="#wall" x="124" y="188"/>
 <use href="#wall" x="124" y="204"/>
-<text x="124" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Jan</text>
+<text x="124" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Jan</text>
 <use href="#wall" x="124" y="220"/>
 <use href="#wall" x="124" y="236"/>
 <use href="#wall" x="124" y="252"/>
@@ -205,7 +205,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="188" y="220"/>
 <use href="#wall" x="188" y="236"/>
 <use href="#wall" x="188" y="252"/>
-<text x="204" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Feb</text>
+<text x="204" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Feb</text>
 <use href="#wall" x="204" y="156"/>
 <use href="#wall" x="204" y="172"/>
 <use href="#wall" x="204" y="188"/>
@@ -234,7 +234,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="252" y="220"/>
 <use href="#wall" x="252" y="236"/>
 <use href="#wall" x="252" y="252"/>
-<text x="268" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Mar</text>
+<text x="268" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Mar</text>
 <use href="#wall" x="268" y="156"/>
 <use href="#wall" x="268" y="172"/>
 <use href="#wall" x="268" y="188"/>
@@ -267,7 +267,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="332" y="156"/>
 <use href="#wall" x="332" y="172"/>
 <use href="#wall" x="332" y="188"/>
-<text x="332" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Apr</text>
+<text x="332" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Apr</text>
 <use href="#wall" x="332" y="204"/>
 <use href="#wall" x="332" y="220"/>
 <use href="#wall" x="332" y="236"/>
@@ -299,7 +299,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="396" y="188"/>
 <use href="#wall" x="396" y="204"/>
 <use href="#wall" x="396" y="220"/>
-<text x="396" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">May</text>
+<text x="396" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">May</text>
 <use href="#wall" x="396" y="236"/>
 <g class="pulse" filter="url(#glow)"><use href="#torch" x="396" y="236"/></g>
 <use href="#wall" x="396" y="252"/>
@@ -332,7 +332,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="460" y="236"/>
 <use href="#wall" x="460" y="252"/>
 <use href="#wall" x="476" y="156"/>
-<text x="476" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Jun</text>
+<text x="476" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Jun</text>
 <use href="#wall" x="476" y="172"/>
 <use href="#wall" x="476" y="188"/>
 <use href="#wall" x="476" y="204"/>
@@ -364,7 +364,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="540" y="156"/>
 <use href="#wall" x="540" y="172"/>
 <use href="#wall" x="540" y="188"/>
-<text x="540" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Jul</text>
+<text x="540" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Jul</text>
 <use href="#wall" x="540" y="204"/>
 <use href="#wall" x="540" y="220"/>
 <use href="#wall" x="540" y="236"/>
@@ -396,7 +396,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="604" y="204"/>
 <use href="#wall" x="604" y="220"/>
 <rect x="604" y="236" width="14" height="14" fill="#22cc46" filter="url(#glow)"/>
-<text x="604" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Aug</text>
+<text x="604" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Aug</text>
 <use href="#wall" x="604" y="252"/>
 <use href="#wall" x="620" y="156"/>
 <use href="#wall" x="620" y="172"/>
@@ -430,7 +430,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="668" y="252"/>
 <use href="#wall" x="684" y="156"/>
 <use href="#wall" x="684" y="172"/>
-<text x="684" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Sep</text>
+<text x="684" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Sep</text>
 <use href="#wall" x="684" y="188"/>
 <use href="#wall" x="684" y="204"/>
 <use href="#wall" x="684" y="220"/>
@@ -461,7 +461,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="748" y="172"/>
 <use href="#wall" x="748" y="188"/>
 <use href="#wall" x="748" y="204"/>
-<text x="748" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Oct</text>
+<text x="748" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Oct</text>
 <use href="#wall" x="748" y="220"/>
 <use href="#wall" x="748" y="236"/>
 <use href="#wall" x="748" y="252"/>
@@ -494,7 +494,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="812" y="220"/>
 <use href="#wall" x="812" y="236"/>
 <use href="#wall" x="812" y="252"/>
-<text x="828" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Nov</text>
+<text x="828" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Nov</text>
 <use href="#wall" x="828" y="156"/>
 <use href="#wall" x="828" y="172"/>
 <use href="#wall" x="828" y="188"/>
@@ -525,7 +525,7 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <rect x="876" y="252" width="14" height="14" fill="#16912f"/>
 <use href="#wall" x="892" y="156"/>
 <use href="#wall" x="892" y="172"/>
-<text x="892" y="150" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Dec</text>
+<text x="892" y="150" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">Dec</text>
 <rect x="892" y="188" width="14" height="14" fill="#0e5a22"/>
 <rect x="892" y="204" width="14" height="14" fill="#22cc46" filter="url(#glow)"/>
 <rect x="892" y="220" width="14" height="14" fill="#0e5a22"/>
@@ -539,35 +539,35 @@ text { font-family:"Courier New",Consolas,"DejaVu Sans Mono",monospace; font-wei
 <use href="#wall" x="908" y="236"/>
 <rect x="908" y="252" width="14" height="14" fill="#7dff8f" filter="url(#glow)"/>
 <use href="#loot" x="908" y="252"/>
-<rect x="906" y="250" width="18" height="18" fill="none" stroke="#ffd84d" stroke-width="2" filter="url(#glow)" class="pulse"/>
+<rect x="906" y="250" width="18" height="18" fill="none" stroke="#ffd18a" stroke-width="2" filter="url(#glow)" class="pulse"/>
 <g transform="translate(908 252)"><g class="walk" filter="url(#glow)">
 <rect x="0" y="0" width="14" height="14" fill="#000" opacity="0.55"/>
 <use href="#player" x="0" y="0"/>
 </g></g>
-<text x="76" y="301" font-size="12" fill="#44a85b" text-anchor="start" textLength="79.2" lengthAdjust="spacingAndGlyphs">no activity</text>
+<text x="76" y="301" font-size="12" fill="#bd718d" text-anchor="start" textLength="79.2" lengthAdjust="spacingAndGlyphs">no activity</text>
 <use href="#wall" x="166" y="290"/>
-<text x="192" y="301" font-size="12" fill="#44a85b" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">few</text>
+<text x="192" y="301" font-size="12" fill="#bd718d" text-anchor="start" textLength="21.6" lengthAdjust="spacingAndGlyphs">few</text>
 <rect x="222" y="290" width="14" height="14" fill="#0e5a22"/>
 <rect x="238" y="290" width="14" height="14" fill="#16912f"/>
 <rect x="254" y="290" width="14" height="14" fill="#22cc46"/>
 <rect x="270" y="290" width="14" height="14" fill="#7dff8f"/>
 <use href="#loot" x="270" y="290"/>
-<text x="296" y="301" font-size="12" fill="#44a85b" text-anchor="start" textLength="108" lengthAdjust="spacingAndGlyphs">many (treasure)</text>
+<text x="296" y="301" font-size="12" fill="#bd718d" text-anchor="start" textLength="108" lengthAdjust="spacingAndGlyphs">many (treasure)</text>
 <use href="#player" x="446" y="290"/>
-<text x="466" y="301" font-size="12" fill="#44a85b" text-anchor="start" textLength="187.2" lengthAdjust="spacingAndGlyphs">me · walking the last week</text>
-<rect x="716" y="290" width="14" height="14" fill="none" stroke="#ffd84d" stroke-width="2"/>
-<text x="738" y="301" font-size="12" fill="#44a85b" text-anchor="start" textLength="57.6" lengthAdjust="spacingAndGlyphs">best day</text>
-<rect x="46" y="324" width="205" height="62" fill="#001a06" rx="4" stroke="#00a83a" stroke-opacity="0.75"/>
-<text x="60" y="344" font-size="12" fill="#44a85b" text-anchor="start" textLength="129.6" lengthAdjust="spacingAndGlyphs">XP · contributions</text>
-<text x="60" y="372" font-size="22" fill="#00ff00" text-anchor="start" textLength="26.4" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">34</text>
-<rect x="267" y="324" width="205" height="62" fill="#001a06" rx="4" stroke="#00a83a" stroke-opacity="0.75"/>
-<text x="281" y="344" font-size="12" fill="#44a85b" text-anchor="start" textLength="158.4" lengthAdjust="spacingAndGlyphs">STREAK · days in a row</text>
-<text x="281" y="372" font-size="22" fill="#00ff00" text-anchor="start" textLength="132" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">1 (best 3)</text>
-<rect x="488" y="324" width="205" height="62" fill="#001a06" rx="4" stroke="#00a83a" stroke-opacity="0.75"/>
-<text x="502" y="344" font-size="12" fill="#44a85b" text-anchor="start" textLength="57.6" lengthAdjust="spacingAndGlyphs">BEST DAY</text>
-<text x="502" y="372" font-size="22" fill="#00ff00" text-anchor="start" textLength="145.2" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">10 · Dec 12</text>
-<rect x="709" y="324" width="205" height="62" fill="#001a06" rx="4" stroke="#00a83a" stroke-opacity="0.75"/>
-<text x="723" y="344" font-size="12" fill="#44a85b" text-anchor="start" textLength="129.6" lengthAdjust="spacingAndGlyphs">AS OF DEC 12, 2026</text>
-<text x="723" y="372" font-size="22" fill="#00ff00" text-anchor="start" textLength="171.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">9 active days</text>
+<text x="466" y="301" font-size="12" fill="#bd718d" text-anchor="start" textLength="187.2" lengthAdjust="spacingAndGlyphs">me · walking the last week</text>
+<rect x="716" y="290" width="14" height="14" fill="none" stroke="#ffd18a" stroke-width="2"/>
+<text x="738" y="301" font-size="12" fill="#bd718d" text-anchor="start" textLength="57.6" lengthAdjust="spacingAndGlyphs">best day</text>
+<rect x="46" y="324" width="205" height="62" fill="#190b19" rx="4" stroke="#ad426d" stroke-opacity="0.75"/>
+<text x="60" y="344" font-size="12" fill="#bd718d" text-anchor="start" textLength="129.6" lengthAdjust="spacingAndGlyphs">XP · contributions</text>
+<text x="60" y="372" font-size="22" fill="#ff6f9f" text-anchor="start" textLength="26.4" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">34</text>
+<rect x="267" y="324" width="205" height="62" fill="#190b19" rx="4" stroke="#ad426d" stroke-opacity="0.75"/>
+<text x="281" y="344" font-size="12" fill="#bd718d" text-anchor="start" textLength="158.4" lengthAdjust="spacingAndGlyphs">STREAK · days in a row</text>
+<text x="281" y="372" font-size="22" fill="#ff6f9f" text-anchor="start" textLength="132" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">1 (best 3)</text>
+<rect x="488" y="324" width="205" height="62" fill="#190b19" rx="4" stroke="#ad426d" stroke-opacity="0.75"/>
+<text x="502" y="344" font-size="12" fill="#bd718d" text-anchor="start" textLength="57.6" lengthAdjust="spacingAndGlyphs">BEST DAY</text>
+<text x="502" y="372" font-size="22" fill="#ff6f9f" text-anchor="start" textLength="145.2" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">10 · Dec 12</text>
+<rect x="709" y="324" width="205" height="62" fill="#190b19" rx="4" stroke="#ad426d" stroke-opacity="0.75"/>
+<text x="723" y="344" font-size="12" fill="#bd718d" text-anchor="start" textLength="129.6" lengthAdjust="spacingAndGlyphs">AS OF DEC 12, 2026</text>
+<text x="723" y="372" font-size="22" fill="#ff6f9f" text-anchor="start" textLength="171.6" lengthAdjust="spacingAndGlyphs" filter="url(#glow)">9 active days</text>
 <rect x="0" y="0" width="960" height="400" fill="url(#scan)"/>
 </svg>

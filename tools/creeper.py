@@ -44,7 +44,7 @@ FINALE = '''.scene { --loop: 6.4s }
 
 
 def footer():
-    p = Panel('footer', 120, 'A pixel Creeper walks in, flashes, explodes and respawns. Session active.')
+    p = Panel('footer', 120, 'Final battle: a pixel Creeper charges a skeleton beneath falling sakura petals, then respawns.')
     p.animations.append(FINALE)
     p.add(text(40, 65, 'PID 1337 · SESSION ACTIVE', BODY, 14, glow=True),
           text(920, 65, 'press any key to continue_', BODY, 14, glow=True, anchor='end'),
